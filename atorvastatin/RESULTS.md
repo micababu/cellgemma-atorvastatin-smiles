@@ -1,5 +1,7 @@
 # Does CellGemma give the same prediction for the same molecule?
 
+[English](RESULTS.md) · [Polski](RESULTS.pl.md)
+
 A controlled test of four ways to write atorvastatin free acid, using three A549 lung cancer cell profiles.
 
 CellGemma produced a usable gene-expression profile in **7 of 9 runs** with atorvastatin’s standard aromatic spelling. When the same atoms were listed in the same order but the alternating bonds were written explicitly, **0 of 9** passed. Only **2 of 9** planned comparisons had enough usable predictions to measure an expression difference. In those two, changing the atom order produced differences **1.26× and 1.04×** the variation observed when repeating the standard input with different random seeds.
@@ -27,7 +29,13 @@ We used **atorvastatin free acid at 1.0 µM**. PubChem identifies this chemical 
 
 ![Atorvastatin free acid structure and four equivalent SMILES strings](figures/figure_1_identity.svg)
 
-<figcaption><strong>Figure 1. Chemical identity.</strong> All four strings have the same stereochemistry and full InChIKey. The exact strings are also available as selectable text below.</figcaption>
+<figcaption>
+
+**Figure 1. Chemical identity.** All four strings have the same stereochemistry and full InChIKey. The exact strings are also available as selectable text below.
+
+<span class="figure-tools">[Download SVG](figures/figure_1_identity.svg)</span>
+
+</figcaption>
 </figure>
 
 **A · Canonical aromatic**
@@ -67,7 +75,13 @@ We ran **four strings × three seeds × three profiles = 36 primary predictions*
 
 ![Matched-seed comparisons and the canonical different-seed control](figures/figure_2_design.svg)
 
-<figcaption><strong>Figure 2. Controlled comparisons.</strong> Each SMILES comparison uses the same source cell. Repeating the canonical input with different seeds establishes a separate reference distance for each profile.</figcaption>
+<figcaption>
+
+**Figure 2. Controlled comparisons.** Each SMILES comparison uses the same source cell. Repeating the canonical input with different seeds establishes a separate reference distance for each profile.
+
+<span class="figure-tools">[Download SVG](figures/figure_2_design.svg)</span>
+
+</figcaption>
 </figure>
 
 </details>
@@ -99,6 +113,22 @@ Prompts contained 4,158–4,168 input tokens. We sampled one prediction at a tim
 
 All **36 primary runs** finished acquisition. **22 passed** expression quality checks and **14 failed**. The three aromatic strings together produced 22 usable profiles in 27 runs. The Kekulé string yielded 0 in 9, across the same three seeds and three starting profiles. Its four runs that reached an end token still failed checks on the generated gene list.
 
+<figure>
+
+![Usable counts were 7, 0, 7 and 8 out of nine runs for spellings A, B, C and D, respectively](figures/generation_outcomes.svg)
+
+<figcaption>
+
+**Figure 3. Outcome of all 36 primary calls.** Each bar accounts for nine runs. Four Kekulé runs reached a stop token but produced an invalid gene list. The other five reached the token ceiling.
+
+<span class="figure-tools">[Download SVG](figures/generation_outcomes.svg) · [Source data (CSV)](analysis/coverage.csv)</span>
+
+</figcaption>
+</figure>
+
+<details>
+<summary>Inspect counts, overlapping failure reasons and generation time by spelling</summary>
+
 <div class="table-scroll" role="region" aria-label="Quality checks and generation time for nine runs per spelling" tabindex="0">
 <table><caption>Quality checks and generation time for nine runs per spelling</caption><thead><tr><th scope="col">SMILES representation</th><th scope="col">Usable</th><th scope="col">Reached end</th><th scope="col">Hit ceiling</th><th scope="col">Gene in both directions</th><th scope="col">Minutes</th></tr></thead>
 <tbody>
@@ -108,11 +138,26 @@ All **36 primary runs** finished acquisition. **22 passed** expression quality c
 <tr><th scope="row">D · Aromatic traversal 2</th><td>8 / 9</td><td>8</td><td>1</td><td>1</td><td>31.5</td></tr></tbody></table>
 </div>
 
+</details>
+
 “Reached end” means that the last generated token was a recognized terminator. A run can hit the ceiling and also assign a gene both directions, so the failure columns can overlap. Termination alone was insufficient for a usable result. Across the four strings, 7 runs reached the token ceiling and 7 more reached an end token but failed expression quality checks.
 
 ### Rewriting the atom order gave two measurable expression comparisons
 
 Of the **nine planned comparisons** (three alternatives in each of three profiles), **2** had complete data. In profile 0, rewriting the molecule as traversal 1 moved the predicted expression profile 1.26 times as far as changing the seed with canonical SMILES. In profile 1, the corresponding value for traversal 2 was 1.04. Both were below the twofold review threshold, and both passed the minimum response-strength check.
+
+<figure>
+
+![The two estimable ratios are 1.26 for profile 0, traversal 1 and 1.04 for profile 1, traversal 2](figures/sampling_ratio.svg)
+
+<figcaption>
+
+**Figure 4. Representation distance relative to sampling distance.** At 1×, the spelling difference equals the usual distance between canonical repeats. The 2× line marks the exploratory review threshold. The two dots represent the complete comparisons. Seven others lacked sufficient data.
+
+<span class="figure-tools">[Download SVG](figures/sampling_ratio.svg) · [Source data (CSV)](analysis/ratios.csv)</span>
+
+</figcaption>
+</figure>
 
 <div class="table-scroll" role="region" aria-label="Complete expression comparisons, in normalized log1p units" tabindex="0">
 <table><caption>Complete expression comparisons, in normalized log1p units</caption><thead><tr><th scope="col">Cell and alternative</th><th scope="col">Median canonical seed RMSD</th><th scope="col">Median matched SMILES RMSD</th><th scope="col">Ratio</th></tr></thead>
@@ -123,14 +168,7 @@ Of the **nine planned comparisons** (three alternatives in each of three profile
 
 **How to read the first row.** The median matched distance was 0.01437. Repeating the canonical input with different seeds gave a median distance of 0.01145. Dividing the first by the second gives 1.26. The two spellings therefore differed by about 26% more than the canonical repeats on this distance measure. Three seeds give a limited estimate of that reference.
 
-<figure>
-
-![Residual expression distances for canonical seed pairs and same-seed alternatives in A549 profiles 0, 1 and 2](figures/distances.svg)
-
-<figcaption><strong>Figure 3. Representation and sampling distances.</strong> Each point represents one eligible pair. Horizontal marks show the median when all three distances are available. An empty column means that no pair qualified. All panels use the same vertical scale.</figcaption>
-</figure>
-
-The seven missing ratios constrain the answer. Kekulé supplied no eligible pairs. Profile 2 had only one eligible canonical run, so it supplied no between-seed reference. Other incomplete comparisons had only one or two matched pairs. We retained those individual distances in the figure and data. A failed output has no numerical expression difference to report.
+The seven missing ratios constrain the answer. Kekulé supplied no eligible pairs. Profile 2 had only one eligible canonical run, so it supplied no between-seed reference. Other incomplete comparisons had only one or two matched pairs. Those individual distances remain available in the figures and data below. A failed output has no numerical expression difference to report.
 
 <details>
 <summary>Inspect all nine planned comparisons and every call by profile and seed</summary>
@@ -151,16 +189,41 @@ The seven missing ratios constrain the answer. Kekulé supplied no eligible pair
 
 <figure>
 
+![Residual expression distances for canonical seed pairs and same-seed alternatives in A549 profiles 0, 1 and 2](figures/distances.svg)
+
+<figcaption>
+
+**Figure 5. Representation and sampling distances.** Each point represents one eligible pair. Horizontal marks show the median when all three distances are available. An empty column means that no pair qualified. All panels use the same vertical scale.
+
+<span class="figure-tools">[Download SVG](figures/distances.svg) · [Source data (CSV)](analysis/pairs.csv)</span>
+
+</figcaption>
+</figure>
+
+<figure>
+
 ![All within-profile residual expression distances. Ineligible pairs occupy grey squares](figures/residual_matrix.svg)
 
-<figcaption><strong>Figure 4. Agreement between individual runs.</strong> Each square compares two primary predictions from the same A549 profile. Darker teal indicates a larger distance. Grey identifies unavailable comparisons. The three panels share a scale.</figcaption>
+<figcaption>
+
+**Figure 6. Agreement between individual runs.** Each square compares two primary predictions from the same A549 profile. Darker teal indicates a larger distance. Grey identifies unavailable comparisons. The three panels share a scale.
+
+<span class="figure-tools">[Download SVG](figures/residual_matrix.svg) · [Source data (CSV)](analysis/residual_matrix.csv)</span>
+
+</figcaption>
 </figure>
 
 <figure>
 
 ![Pass or fail for each representation and seed, separately in each of the three cell profiles](figures/coverage.svg)
 
-<figcaption><strong>Figure 5. Quality control for all 36 primary predictions.</strong> Each cell is one run. All nine Kekulé runs failed. In profile 2 only one of three canonical runs qualified, leaving no estimate of ordinary between-seed variation.</figcaption>
+<figcaption>
+
+**Figure 7. Quality control for all 36 primary predictions.** Each cell is one run. All nine Kekulé runs failed. In profile 2 only one of three canonical runs qualified, leaving no estimate of ordinary between-seed variation.
+
+<span class="figure-tools">[Download SVG](figures/coverage.svg) · [Source data (CSV)](analysis/coverage.csv)</span>
+
+</figcaption>
 </figure>
 
 </details>
@@ -170,6 +233,22 @@ The seven missing ratios constrain the answer. Kekulé supplied no eligible pair
 The canonical profile 0 replay reproduced **all 1,745 generated tokens** and every stored expression vector exactly. Its token sequence also matched the earlier L4 pilot for the same input. This establishes repeatability for that one technical control.
 
 Across 17 eligible canonical-seed or matched-seed pairs, median Pearson correlation fell from **0.724 for total change to 0.565 for residual change**. The signed overlap of the 50 largest changes also fell. A screening team that ranks genes from the full predictions would therefore see more agreement than one that asks which genes each prompt moved beyond the common baseline.
+
+<figure>
+
+![All 17 pairs fall below the equality line. Residual Pearson correlation was lower than total-change correlation in each pair](figures/baseline_agreement.svg)
+
+<figcaption>
+
+**Figure 8. Reading correlation before and after baseline subtraction.** Each point evaluates the same pair of predictions two ways. A point below the diagonal has lower correlation after subtracting the shared baseline. This held for all 17 eligible pairs. Some pairs share a run.
+
+<span class="figure-tools">[Download SVG](figures/baseline_agreement.svg) · [Source data (CSV)](analysis/pairs.csv)</span>
+
+</figcaption>
+</figure>
+
+<details>
+<summary>Inspect the correlations, signed gene overlaps and distances</summary>
 
 <div class="table-scroll" role="region" aria-label="Median agreement across 17 eligible pairs" tabindex="0">
 <table><caption>Median agreement across 17 eligible pairs</caption><thead><tr><th scope="col">Measure</th><th scope="col">Total change</th><th scope="col">Residual change</th></tr></thead>
@@ -183,6 +262,8 @@ Across 17 eligible canonical-seed or matched-seed pairs, median Pearson correlat
 <tr><th scope="row">Mean absolute difference (log1p)</th><td>0.0019</td><td>0.0019</td></tr></tbody></table>
 </div>
 
+</details>
+
 Signed Jaccard overlap counts genes shared in the same direction and divides by all distinct signed genes across the two lists. A value of 1 means identical lists. The table gives descriptive medians across the same 17 pairs. Some pairs share a run. Removing same-direction gene repeats changed the two estimable ratios to **1.37 and 1.16**, respectively. The interpretation relative to the review threshold was unchanged.
 
 ## What did the model add for atorvastatin?
@@ -192,6 +273,19 @@ The five predefined cholesterol-homeostasis genes were **HMGCR, LDLR, PCSK9, HMG
 SREBP regulation of cholesterol biosynthesis motivated the panel. Atorvastatin inhibits the HMG-CoA reductase enzyme encoded by HMGCR. The model output describes RNA expression. Testing enzyme inhibition requires an activity measurement. <sup>[7](#ref-reactome), [8](#ref-target)</sup>
 
 Among the four stress markers, ATF4 had a nonzero residual in **7 of 22** runs and HSPA5 in **5 of 22**. Each had both positive and negative residuals across runs. DDIT3 and HMOX1 had zero residual throughout. These are outputs of the decoder in A549 lung cancer cell profiles. Interpreting them as hepatic responses, changes in enzyme activity or evidence of drug efficacy would require different measurements.
+
+<figure>
+
+![The five cholesterol genes have zero residual throughout. ATF4 and HSPA5 have nonzero residuals in seven and five of 22 calls, respectively](figures/marker_panel.svg)
+
+<figcaption>
+
+**Figure 9. Total and residual change across the nine predefined genes.** The diamond shows median total change. The teal segment spans the smallest and largest residual in 22 eligible calls. A teal point at zero means all 22 residuals were zero. The range describes the observed predictions.
+
+<span class="figure-tools">[Download SVG](figures/marker_panel.svg) · [Source data (CSV)](analysis/markers.csv)</span>
+
+</figcaption>
+</figure>
 
 <details>
 <summary>Inspect total and residual changes for all nine predefined genes</summary>
@@ -219,6 +313,19 @@ Values use normalized log1p expression units. The range spans eligible primary c
 **When registering a compound, standardize its text and preserve its identity.** Keep the submitted SMILES, the canonical isomeric SMILES, the full InChIKey, the chemical form and the RDKit version. Here, canonicalization reduced 12 distinct prompts to 3, one per A549 profile. The measured benefit was identical input for equivalent structures. Canonical SMILES still failed in 2 of 9 runs. A paired test of the original and normalized inputs would be needed to quantify any improvement in output consistency.
 
 **Before scoring a compound, check whether the prediction can be scored.** Record the stop reason, contradictory genes and reconstruction status alongside the score. For the nine Kekulé runs here, the appropriate screening result is “no usable prediction.” Assigning a score of zero would turn a generation problem into an apparent lack of drug activity. Counting elapsed generation time across primary runs, failed calls used **161 of 201 minutes (80%)** on this L4. The failure rate matters for both coverage and compute planning.
+
+<figure>
+
+![Generation time split between usable and failed predictions. The nine Kekulé calls used 114.5 minutes in total](figures/generation_time.svg)
+
+<figcaption>
+
+**Figure 10. Generation time by output quality.** The bars sum model generation time for the 36 primary calls on the L4. Failed runs used about 161 of 201 minutes. The exact replay and setup time are excluded.
+
+<span class="figure-tools">[Download SVG](figures/generation_time.svg) · [Source data (CSV)](analysis/coverage.csv)</span>
+
+</figcaption>
+</figure>
 
 **When selecting genes for an assay, compare against the baseline and repeat the prediction.** Inspect the residual direction and magnitude for each seed and starting profile. HMGCR’s positive total change in this study gives no additional model-derived reason to prioritize that transcript. A gene with a repeatable residual across eligible runs would be a candidate for experimental follow-up. Report the failed runs alongside any such shortlist.
 

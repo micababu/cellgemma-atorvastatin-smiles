@@ -100,6 +100,8 @@ if len(matrix):
     save(fig, "residual_matrix")
 
 if s["archive_sha256"] == PUBLISHED_CHECKPOINT_SHA256:
+    from report_figures import build as build_report_figures
+    build_report_figures(root)
     write_report(root)
 else:
     # Keep the checkpoint summary available for all other acquisitions.

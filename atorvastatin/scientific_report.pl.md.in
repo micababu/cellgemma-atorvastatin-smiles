@@ -1,0 +1,202 @@
+# Czy CellGemma przewiduje tę samą odpowiedź dla różnych zapisów tej samej cząsteczki?
+
+Cztery sposoby zapisu atorwastatyny w postaci wolnego kwasu i trzy profile ekspresji komórek raka płuca A549.
+
+Dla kanonicznego zapisu aromatycznego atorwastatyny **$canonical_pass z $per_form prób** dało profil ekspresji spełniający kryteria jakości. Po zapisaniu wiązań aromatycznych jako naprzemiennych wiązań pojedynczych i podwójnych, przy tej samej kolejności atomów, kryteria spełniło **$kekule_pass z $per_form prób**. Tylko w **$n_estimable z 9** zaplanowanych porównań uzyskaliśmy komplet danych do oceny różnic ekspresji. W tych dwóch przypadkach odległość między predykcjami po zmianie kolejności atomów wyniosła **$ratio_c i $ratio_d razy** tyle co odległość między powtórzeniami zapisu kanonicznego z różnymi ziarnami losowania.
+
+## Pytania badawcze
+
+SMILES to sposób przedstawienia struktury chemicznej za pomocą tekstu. Chemik może rozpocząć zapis od innego atomu albo inaczej oznaczyć wiązania aromatyczne, zachowując dokładnie tę samą cząsteczkę. CellGemma otrzymuje taki tekst wraz z opisem wyjściowego stanu komórki i przewiduje zmiany ekspresji genów. Możemy więc zmienić sam zapis i sprawdzić, co stanie się z predykcją. <sup>[1](#ref-model), [2](#ref-guide)</sup>
+
+1. **Jak często każdy zapis daje użyteczną predykcję?** Zanim zespół porówna związki w badaniu przesiewowym, potrzebuje kompletnego profilu ekspresji, który przeszedł kontrolę jakości.
+2. **Czy zmiana zapisu wpływa na ekspresję silniej niż losowość samego modelu?** Punktem odniesienia są różnice między powtórzeniami tego samego wejścia. Ziarno losowania określa początek sekwencji liczb pseudolosowych używanej przy generowaniu.
+3. **Czy wynik powtarza się dla różnych stanów wyjściowych komórki?** Każdy zapis przetestowaliśmy w trzech profilach A549. Sprawdziliśmy również, czy kanonikalizacja ujednolica wejście i czy model przewiduje dodatkową odpowiedź dla wybranych genów gospodarki cholesterolowej i stresu komórkowego.
+
+## Metody
+
+### Jeden związek i cztery zweryfikowane zapisy
+
+Badaliśmy **atorwastatynę w postaci wolnego kwasu w stężeniu 1,0 µM**. Identyfikator tej postaci w PubChem to CID 60823. W RDKit potwierdziliśmy dla czterech zapisów identyczny graf cząsteczki, konfigurację obu stereocentrów, wzór sumaryczny oraz pełny klucz InChIKey. Każdy zapis obejmował 41 atomów, 44 wiązania i jeden fragment o zerowym ładunku formalnym. Kontrola tożsamości pozwoliła jednoznacznie odróżnić badaną postać od soli wapniowej atorwastatyny. <sup>[3](#ref-pubchem)</sup>
+
+**A** oznacza kanoniczny aromatyczny SMILES wygenerowany przez ustaloną wersję RDKit. **B** zachowuje kolejność atomów z A, a pierścienie aromatyczne przedstawia za pomocą jawnych wiązań pojedynczych i podwójnych (zapis Kekulé). W **C** i **D** zachowano notację aromatyczną i wybrano dwie inne kolejności zapisu atomów.
+
+<details>
+<summary>Pokaż strukturę cząsteczki i cztery pełne zapisy SMILES</summary>
+
+$identity_figure
+
+$smiles_list
+
+</details>
+
+### Co sprawdza każde porównanie?
+
+| Porównanie | Co zmieniono? | Co mierzymy? |
+|---|---|---|
+| Dokładne powtórzenie techniczne | Identyczny zapis kanoniczny, profil A549 nr 0, ziarno 101 i te same ustawienia. | Czy w tym środowisku można dokładnie odtworzyć wynik? |
+| Powtórzenia zapisu kanonicznego | Tylko ziarno losowania. Użyto wartości 101, 202 i 303. | Jak bardzo predykcje różnią się na skutek losowania kolejnych tokenów? |
+| Równoważne zapisy SMILES | Tylko zapis cząsteczki. Każdą alternatywę zestawiono z A przy tym samym ziarnie i profilu. | Jak duża jest różnica między zapisami przy dopasowanych warunkach losowania? |
+
+Wykonaliśmy **4 zapisy × 3 ziarna × 3 profile = $n_primary predykcji podstawowych** oraz jedno dokładne powtórzenie techniczne. We wszystkich wejściach użyto nazwy `Compound_X`, tego samego stężenia oraz ustalonego szablonu. Źródłem trzech profili wyjściowych były komórki kontrolne A549 dołączone do modelu. W każdej próbie użyto tej samej wersji CellGemma, natywnej precyzji BF16 na NVIDIA L4 i dekodera Tahoe dla perturbacji chemicznych. <sup>[4](#ref-weights), [5](#ref-tahoe)</sup>
+
+<details>
+<summary>Pokaż schemat porównań</summary>
+
+$design_figure
+
+</details>
+
+### Jak z tekstu powstaje profil ekspresji?
+
+CellGemma generuje uporządkowaną listę genów, których ekspresja ma wzrosnąć lub spaść. Dekoder Tahoe wykorzystuje kierunek zmiany, pozycję genu na liście oraz spodziewaną ekspresję bazową do rekonstrukcji wartości dla **$n_genes genów**. Warunkiem zakwalifikowania predykcji był udokumentowany token końca, poprawne nazwy genów i kierunki zmian oraz skończone wartości liczbowe po rekonstrukcji. Przypisanie jednego genu do obu kierunków powodowało odrzucenie wyniku. Wszystkie odrzucone próby uwzględniono w liczbie wykonanych generacji i zachowano w archiwum. <sup>[2](#ref-guide), [6](#ref-notebook)</sup>
+
+**Zmiana całkowita** jest różnicą między przewidywaną ekspresją a ekspresją w wyjściowej komórce kontrolnej. **Zmiana resztowa**, dalej także „reszta”, wskazuje, jak bardzo przewidywana ekspresja odbiega od wspólnego poziomu bazowego. Ten poziom zawiera już średnie przesunięcie ekspresji w danych Tahoe. Reszta pozwala zatem odczytać sygnał, który model dodał ponad to średnie przesunięcie.
+
+Główną miarą była **odległość RMSD**, czyli pierwiastek ze średniej kwadratów różnic między dwiema predykcjami resztowymi dla wszystkich $n_genes genów. Zero oznacza identyczne wektory. Dla każdej alternatywy w danym profilu podzieliliśmy medianę trzech odległości między zapisami przy tym samym ziarnie przez medianę trzech odległości między różnymi ziarnami zapisu kanonicznego. Wartość 1 oznacza równe odległości. Wartość przekraczająca 2 stanowiła ustalony wcześniej sygnał do dodatkowej analizy technicznej.
+
+<details>
+<summary>Pokaż wzory, ustawienia losowania i reguły postępowania z brakującymi wynikami</summary>
+
+Wyjściowe profile znormalizowano do docelowej wielkości biblioteki 1543 i zastosowano logarytm naturalny z jedności powiększonej o znormalizowaną ekspresję (log1p). Szablon Google zawierał dwie listy maksymalnie 1000 genów o dodatniej ekspresji, uporządkowane malejąco według jej wartości. Jedna opisywała komórkę kontrolną, druga jej poziom bazowy. Tokeny każdego wejścia były zgodne z zamrożonym zapisem. <sup>[2](#ref-guide), [6](#ref-notebook)</sup>
+
+Niech <i>x</i> oznacza wyjściową ekspresję, <i>m</i> średnie przesunięcie Tahoe, a <i>y</i> ekspresję przewidywaną. Poziom bazowy dla genu wynosi <i>b</i> = max(0, <i>x</i> + <i>m</i>). Zmiana całkowita wynosi <i>y</i> − <i>x</i>, a resztowa <i>y</i> − <i>b</i>. Przy obliczaniu bezwzględnej odległości między dwiema predykcjami w tym samym profilu wspólny poziom bazowy się redukuje. Jego odjęcie może natomiast zmienić korelację i kolejność genów w rankingu.
+
+Pary ziaren dla zapisu kanonicznego to 101/202, 101/303 i 202/303. Pary dla porównań między zapisami to 101/101, 202/202 i 303/303. Iloraz obliczaliśmy wyłącznie przy dostępności wszystkich sześciu odległości, zgodnym powtórzeniu technicznym i medianie odległości kanonicznych powyżej 10⁻⁸. Jeśli po obu stronach mediana stosunku wielkości reszty do wielkości przesunięcia bazowego nie przekraczała 10%, porównanie oznaczaliśmy jako potencjalnie mało informacyjne. Analiza ma charakter opisowy. Próg techniczny nie wyznacza istotności statystycznej.
+
+Wejścia zawierały od $token_min do $token_max tokenów. Generowaliśmy po jednej predykcji, z temperaturą 0,7, top-k 64 i top-p 0,95. Po zmianie protokołu dopuszczono 12 200 nowych tokenów w łącznym kontekście 16 384 tokenów. Akceptowane końcowe identyfikatory to 1 i 106. Podstawowa rekonstrukcja zachowywała sposób traktowania powtórzeń zastosowany w oficjalnym dekoderze. W analizie wrażliwości pozostawiliśmy tylko pierwsze wystąpienie każdego genu dla danego kierunku zmiany.
+
+</details>
+
+## Wyniki
+
+### Jak często zapisy dawały użyteczne wyniki?
+
+Zapisano przebieg wszystkich **$n_primary prób podstawowych**. **$n_pass wyniki** zakwalifikowano do analizy ekspresji, a **$n_failed odrzucono**. Trzy zapisy aromatyczne dały łącznie $aromatic_pass użyteczne profile w $aromatic_runs próbach. Zapis Kekulé dał $kekule_pass użytecznych wyników w $per_form próbach dla tych samych profili i ziaren. Cztery generacje Kekulé osiągnęły prawidłowy token końca, lecz nie spełniły kryteriów jakości listy genów.
+
+$outcomes_figure
+
+<details>
+<summary>Pokaż liczby prób, przyczyny odrzucenia i czas według zapisu</summary>
+
+$quality_table
+
+</details>
+
+Token końca oznacza, że ostatni wygenerowany token był jednym z dwóch dopuszczalnych terminatorów. Osiągnięcie limitu i przypisanie genu do obu kierunków mogą wystąpić w tej samej próbie. W całym badaniu $n_capped prób osiągnęło limit tokenów. Kolejnych $ended_failed zakończyło się terminatorem, lecz nie przeszło kontroli jakości.
+
+### W dwóch porównaniach można było zmierzyć wpływ kolejności atomów
+
+Spośród **dziewięciu zaplanowanych porównań** (trzy alternatywy w każdym z trzech profili) kompletne dane uzyskano dla **dwóch**. W profilu 0 iloraz odległości dla wariantu 1 i odległości między powtórzeniami kanonicznymi wyniósł $ratio_c. W profilu 1 odpowiedni iloraz dla wariantu 2 wyniósł $ratio_d. Oba wyniki znalazły się poniżej progu dwukrotności. W obu porównaniach sygnał resztowy był dostatecznie silny, aby można było interpretować iloraz zgodnie z protokołem.
+
+$ratio_figure
+
+$effect_table
+
+**Jak odczytać pierwszy wiersz?** Mediana odległości między zapisami przy tym samym ziarnie wyniosła $example_alt. Mediana odległości między powtórzeniami zapisu kanonicznego z różnymi ziarnami wyniosła $example_sampling. Ich iloraz to $ratio_c. W tej skali odległość między zapisami była o około $extra_c% większa od odległości odniesienia. Tę ostatnią oszacowano na podstawie trzech ziaren.
+
+Dla zapisu Kekulé nie uzyskano żadnej zakwalifikowanej pary. W profilu 2 tylko jeden wynik zapisu kanonicznego spełnił kryteria jakości, więc zabrakło odniesienia dla zmienności losowania. W innych niekompletnych porównaniach dostępne były tylko jedna lub dwie pary dopasowane według ziarna. Ich odległości pozostają dostępne poniżej. Odrzuconemu wynikowi nie można przypisać liczbowej różnicy ekspresji.
+
+<details>
+<summary>Pokaż dziewięć zaplanowanych porównań i wszystkie próby według profilu i ziarna</summary>
+
+$coverage_table
+
+$distances_figure
+
+$matrix_figure
+
+$run_figure
+
+</details>
+
+### Powtarzalność techniczna i rola poziomu bazowego
+
+Po dokładnym powtórzeniu zapisu kanonicznego w profilu 0 sekwencja **wszystkich $replay_tokens wygenerowanych tokenów** i wszystkie zapisane wektory ekspresji były identyczne. Sekwencja tokenów była również zgodna z uzyskaną dla tego samego wejścia we wcześniejszym pilotażu na L4. Potwierdza to powtarzalność dla tej konkretnej kontroli technicznej.
+
+W $n_pairs zakwalifikowanych parach mediana korelacji Pearsona wyniosła **$pearson_total dla zmian całkowitych i $pearson_residual dla zmian resztowych**. Obniżyła się również zgodność kierunków wśród 50 genów z największymi zmianami. Uwzględnienie wspólnego przesunięcia bazowego zwiększało więc obserwowane podobieństwo predykcji.
+
+$agreement_figure
+
+<details>
+<summary>Pokaż korelacje, zgodność kierunków zmian i odległości</summary>
+
+$agreement_table
+
+</details>
+
+Współczynnik Jaccarda z uwzględnieniem kierunku dzieli liczbę wspólnych par „gen i kierunek” przez liczbę wszystkich różnych takich par na obu listach. Wartość 1 oznacza identyczne listy. Tabela przedstawia mediany dla tych samych $n_pairs par. Część par zawiera tę samą predykcję. Po usunięciu powtórzeń genów w obrębie jednego kierunku dwa dostępne ilorazy wyniosły **$dedup_c i $dedup_d**. Oba nadal znajdowały się poniżej progu technicznego.
+
+## Co model przewidział dla atorwastatyny?
+
+Przed analizą wybraliśmy pięć genów związanych z gospodarką cholesterolową (**HMGCR, LDLR, PCSK9, HMGCS1 i SREBF2**). Dla każdego z nich **reszta wyniosła zero we wszystkich $n_pass zakwalifikowanych predykcjach**. Przykład HMGCR pokazuje znaczenie tego rozróżnienia. W każdej próbie przewidywana zmiana całkowita wynosiła około **+$hmgcr_change**, a zmiana resztowa wynosiła **zero**. Cały przewidywany wzrost występował już w poziomie bazowym Tahoe.
+
+Podstawą wyboru panelu był udział białek SREBP w regulacji biosyntezy cholesterolu. Atorwastatyna hamuje reduktazę HMG-CoA kodowaną przez HMGCR. Dekoder opisuje ekspresję RNA. Ocena hamowania enzymu wymaga pomiaru jego aktywności. <sup>[7](#ref-reactome), [8](#ref-target)</sup>
+
+W panelu stresu komórkowego ATF4 miał niezerową resztę w **$atf4_count z $n_pass** prób, a HSPA5 w **$hspa5_count z $n_pass**. Dla obu genów występowały reszty dodatnie i ujemne. Reszty DDIT3 i HMOX1 zawsze wynosiły zero. Są to predykcje dla profili komórek raka płuca A549. Wnioski o reakcji wątroby, aktywności enzymów lub skuteczności leku wymagałyby odpowiednich pomiarów.
+
+$markers_figure
+
+<details>
+<summary>Pokaż zmiany całkowite i resztowe wszystkich dziewięciu genów</summary>
+
+$gene_table
+
+Jednostką jest znormalizowana ekspresja po transformacji log1p. Zakres obejmuje zakwalifikowane próby podstawowe. Reszta równa zero oznacza, że dla danego genu dekoder nie przewidział zmiany ponad poziom bazowy.
+
+</details>
+
+## Jak wykorzystać wyniki w praktyce
+
+**Przy rejestracji związku ujednolić zapis i zachować dane o tożsamości.** Warto przechowywać oryginalny SMILES, kanoniczny izomeryczny SMILES, pełny klucz InChIKey, postać chemiczną i wersję RDKit. W tym badaniu kanonikalizacja sprowadziła $raw_prompts różnych wejść do $canonical_prompts, po jednym na profil A549. Udokumentowaną korzyścią jest identyczne wejście dla równoważnych struktur. Nawet dla zapisu kanonicznego odrzucono $canonical_failed z $per_form prób. Do oceny poprawy spójności samych predykcji potrzebne byłoby sparowane porównanie wejść przed normalizacją i po niej.
+
+**Przed przypisaniem wyniku związkowi sprawdzić, czy predykcja nadaje się do oceny.** Obok oceny należy zapisać powód zakończenia generacji, sprzeczne kierunki zmian i status rekonstrukcji. Dla dziewięciu prób z zapisem Kekulé właściwym wynikiem przesiewowym jest „brak użytecznej predykcji”. Przypisanie zera sugerowałoby brak aktywności związku. Odrzucone próby podstawowe zużyły **$failed_minutes z $primary_minutes minut generowania ($failed_share%)** na L4. Ma to znaczenie zarówno dla pokrycia biblioteki związków, jak i dla planowania czasu GPU.
+
+$time_figure
+
+**Przy wyborze genów do badań sprawdzić zmiany resztowe i powtórzyć predykcję.** Warto porównać kierunek i wielkość reszty między ziarnami i profilami. Wzrost całkowitej ekspresji HMGCR nie dostarczył w tym badaniu dodatkowej przesłanki do nadania temu transkryptowi wyższego priorytetu. Powtarzalna reszta może wskazać kandydata do weryfikacji eksperymentalnej. Przy takiej liście należy podać również liczbę odrzuconych prób.
+
+**Przed zastosowaniem CellGemma do rankingu związków ocenić trafność konkretnej decyzji.** Można odłożyć zbiór związków z pomiarami ekspresji po podaniu substancji oraz po podaniu samego nośnika w docelowym modelu komórkowym. Wcześniej należy ustalić dawkę, czas pomiaru, konwencję zapisu i kryteria jakości. Następnie można porównać model z prostym przesunięciem średnim pod względem kierunku, wielkości odpowiedzi i wyboru genów do dalszych badań. Ocenę trafności należy zestawić z odsetkiem związków, dla których uzyskano użyteczny wynik. Pytanie dotyczące wątroby wymaga właściwego modelu wątrobowego i odpowiadających mu pomiarów.
+
+## Interpretacja i ograniczenia
+
+Badanie obejmuje **jeden związek i jedno stężenie**. Trzy ziarna opisują losowość generowania. Trzy profile pozwalają sprawdzić wrażliwość na wyjściowy stan komórki. Badanie nie obejmowało niezależnych powtórzeń biologicznych po ekspozycji na lek. Każdy z $n_genes genów jest jedną współrzędną tej samej predykcji. Potraktowanie poszczególnych genów jako niezależnych powtórzeń prowadziłoby do pozornej precyzji statystycznej. Brakuje sparowanych pomiarów po podaniu leku do oceny trafności biologicznej. Udział atorwastatyny w danych treningowych modelu pozostaje nierozstrzygnięty.
+
+Każdy z dwóch dostępnych ilorazów dotyczy innej kolejności atomów i innego profilu. Nie da się ocenić, czy efekt jednego wariantu powtarza się w wielu profilach. Odrzucenia koncentrowały się w określonych zapisach. Wyniki ekspresji dotyczą zatem $n_pass zakwalifikowanych prób. Nie pozwalają oszacować wielkości efektu ekspresyjnego zapisu Kekulé ani uogólnić wyniku na inne małe cząsteczki.
+
+**Dlaczego panobinostat opisano osobno?** W pierwszym pilotażu kanoniczny zapis panobinostatu przy 0,5 µM osiągnął limit 8192 tokenów. Po zwiększeniu limitu do 12 200 odtworzono cały początkowy ciąg i nadal nie uzyskano tokenu końca. Powtórzenie było zgodne, a tekst zawierał sprzeczne kierunki dla części genów. Przed 36 próbami podstawowymi zapisano odrębną zmianę protokołu dotyczącą atorwastatyny. Wcześniejsze eksperymenty społecznościowe 7 i 8 stanowiły inspirację dla pytania badawczego. W próbach chemicznych użyto tam kwantyzacji 4-bitowej i limitu 280 tokenów. Nie zapisano, czy generacja zakończyła się prawidłowo. Materiały te nie rozstrzygają o efekcie dla pełnej predykcji w natywnej precyzji BF16. <sup>[9](#ref-community)</sup>
+
+## Wnioski
+
+Dla atorwastatyny w badanych profilach A549 **zapis SMILES wpływał na to, czy CellGemma generował użyteczny wynik**. W dwóch możliwych do oceny porównaniach zapisów aromatycznych różnice były tego samego rzędu co zmienność między ziarnami losowania. Siedem pozostałych porównań jest nierozstrzygniętych.
+
+W badaniach farmaceutycznych CellGemma może na tej podstawie służyć **do proponowania genów do pomiaru w doświadczeniach weryfikacyjnych**. Sygnał, który powtarza się w zakwalifikowanych próbach i utrzymuje po odjęciu poziomu bazowego, stanowi hipotezę do sprawdzenia. Wybór leków na podstawie takich hipotez wymaga porównania z rzeczywistymi odpowiedziami w docelowym modelu komórkowym.
+
+## Dane, metody i piśmiennictwo
+
+Ryciny i pliki do pobrania są osadzone w raporcie HTML. Surowe archiwum zawiera dokładną treść wejść, identyfikatory tokenów wejściowych i wygenerowanych, informacje o zakończeniu, czasy generacji i zapisane wektory ekspresji. Każda zaplanowana próba ma własny rekord, również po odrzuceniu. Notatnik i tabele umożliwiają niezależne sprawdzenie obliczeń. [Publiczne dane i metody w GitHub](https://github.com/micababu/cellgemma-atorvastatin-smiles#data-and-methods)
+
+<details>
+<summary>Pobierz dane badania, notatnik i dokumentację źródłową</summary>
+
+$downloads
+
+</details>
+
+<details>
+<summary>Pokaż środowisko obliczeniowe, identyfikatory komórek i wyniki weryfikacji</summary>
+
+$runtime_table
+
+**Wersja modelu, tokenizera i dekodera Tahoe** · `$model_revision`
+
+**SHA-256 wag dekodera** · `$decoder_digest`
+
+**SHA-256 surowego archiwum** · `$archive_digest`
+
+Wszystkie 26 dostarczonych testów integralności na CPU zakończyło się pomyślnie. W analizie offline sprawdzono rekonstrukcje zakwalifikowanych wyników za pomocą ustalonej wersji oficjalnego dekodera. Największa bezwzględna różnica liczbowa wyniosła $max_error w jednostkach znormalizowanej ekspresji log1p. Łączny czas generowania jest sumą czasów $n_all przebiegów, łącznie z powtórzeniem technicznym. Pomiar obejmuje samą generację. Konfigurację, pobieranie plików i analizę wykonano oddzielnie.
+
+</details>
+
+### Piśmiennictwo
+
+$references

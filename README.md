@@ -6,20 +6,20 @@ We tested four chemically equivalent ways to write **atorvastatin free acid** at
 
 Only **two of nine** planned expression comparisons had all the required pairs. Their expression differences were **1.26× and 1.04×** the variation observed when repeating canonical SMILES with different seeds. Both were below the prespecified twofold engineering flag. The other seven comparisons remain unresolved. The identical-input replay matched all **1,745 generated tokens** and the saved expression vectors.
 
-![Expression quality for each representation, random seed and A549 profile](atorvastatin/figures/coverage.png)
+![Out of nine scheduled predictions per representation, seven canonical, zero Kekulé, seven traversal 1 and eight traversal 2 outputs passed expression quality checks.](atorvastatin/figures/generation_outcomes.png)
 
 ## Data and methods
 
 | What you want to inspect | Where to go |
 |---|---|
-| Read the findings, figures and practical interpretation on GitHub | [Scientific report](atorvastatin/RESULTS.md) |
-| Save the complete scientific report to read offline | [Download the standalone HTML](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/RESULTS.html) |
+| Read the scientific report on GitHub | [English](atorvastatin/RESULTS.md) · [Polski](atorvastatin/RESULTS.pl.md) |
+| Download a complete HTML report for offline reading | [English HTML](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/RESULTS.html) · [Polski HTML](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/RESULTS.pl.html) |
 | Find the raw output, vectors and analysis tables | [Public data and file guide](data/README.md) |
 | Understand the controls, QC rules, metric and protocol amendments | [Methods and reproducibility](methods/README.md) |
 | Inspect the actual cloud execution | [Executed notebook](atorvastatin/Atorvastatin_v3.saved.ipynb) |
 | Check the model, chemical identity and prior community observations | [Source audit](CellGemma_results/sources/SOURCE_AUDIT.md) |
 
-All **36 planned atorvastatin calls and one technical replay** are in the raw archive. Twenty-two primary calls passed expression QC. Raw failed generations remain available. A failed run contributes to the failure count and has no expression score. The first public version is tagged `v1.0.0`. [File checksums](SHA256SUMS)
+All **36 planned atorvastatin calls and one technical replay** are in the raw archive. Twenty-two primary calls passed expression QC. Raw failed generations remain available. A failed run contributes to the failure count and has no expression score. The first public version is tagged `v1.0.0`. Edition `v1.1.0` presents the same experiment in English and Polish, with ten figures tracing the results back to the data. [File checksums](SHA256SUMS)
 
 ## What this means in practice
 

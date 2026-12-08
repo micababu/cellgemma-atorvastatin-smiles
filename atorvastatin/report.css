@@ -28,6 +28,9 @@ main { max-width: 62rem; margin: 0 auto; padding: 2rem clamp(1.05rem, 3.8vw, 2.8
 }
 .byline { padding: .8rem 0 1.3rem; }
 .byline span { color: var(--teal); font-weight: 650; }
+.edition, .languages { display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+.languages { gap: .6rem; padding-inline-start: .8rem; border-inline-start: 1px solid var(--rule); }
+.languages a[aria-current="page"] { color: var(--ink); text-decoration: none; font-weight: 700; }
 h1, h2, h3 { color: var(--ink); line-height: 1.15; text-wrap: balance; }
 h1 { margin: .45rem 0 .85rem; max-width: 22ch; font-size: clamp(2.35rem, 5.25vw, 4.2rem); letter-spacing: -.048em; }
 .deck { font-size: clamp(1.1rem, 2vw, 1.37rem); color: var(--muted); line-height: 1.4; max-width: 50rem; margin-bottom: 1.65rem; }
@@ -74,6 +77,10 @@ figure p { margin: 0; max-width: none; }
 figure img { width: 100%; height: auto; display: block; border: 1px solid #e0e7e4; background: white; }
 figcaption { margin-top: .55rem; font-size: .89rem; line-height: 1.52; color: var(--muted); max-width: 90ch; }
 figcaption strong { color: var(--ink); }
+figcaption p { margin: .4rem 0 0; max-width: none; }
+.figure-tools { font-size: .83rem; }
+figure picture { display: block; }
+figure picture img { height: auto; }
 details { border-block: 1px solid var(--rule); background: var(--wash); margin: 1rem 0 1.25rem; padding: 0 1rem; }
 details + details { margin-top: -.5rem; }
 summary { cursor: pointer; color: var(--teal); padding: .76rem 0; font-size: .99rem; font-weight: 650; }
@@ -105,7 +112,7 @@ footer { border-top: 2px solid var(--ink); margin-top: 2rem; padding-block: .7re
   h3 { font-size: 13pt; }
   h1, h2, h3, caption, summary { break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
-  nav, .skip, footer a { display: none; }
+  nav, .skip, footer a, .languages, .figure-tools { display: none; }
   figure, tr { break-inside: avoid; }
   figure img { max-height: 150mm; object-fit: contain; }
   .table-scroll { overflow: visible; }

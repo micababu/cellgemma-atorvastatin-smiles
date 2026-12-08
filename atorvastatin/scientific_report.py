@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 import pandas as pd
 from markdown_it import MarkdownIt
+import report_polish as polish
 
 
 PUBLISHED_CHECKPOINT_SHA256 = "a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01"
@@ -51,12 +52,25 @@ FIGURES = {
     "design_figure": ("figure_2_design", "Matched-seed comparisons and the canonical different-seed control",
         "Figure 2. Controlled comparisons", "Each SMILES comparison uses the same source cell. Repeating the canonical input with different seeds establishes a separate reference distance for each profile."),
     "distances_figure": ("distances", "Residual expression distances for canonical seed pairs and same-seed alternatives in A549 profiles 0, 1 and 2",
-        "Figure 3. Representation and sampling distances", "Each point represents one eligible pair. Horizontal marks show the median when all three distances are available. An empty column means that no pair qualified. All panels use the same vertical scale."),
+        "Figure 5. Representation and sampling distances", "Each point represents one eligible pair. Horizontal marks show the median when all three distances are available. An empty column means that no pair qualified. All panels use the same vertical scale."),
     "matrix_figure": ("residual_matrix", "All within-profile residual expression distances. Ineligible pairs occupy grey squares",
-        "Figure 4. Agreement between individual runs", "Each square compares two primary predictions from the same A549 profile. Darker teal indicates a larger distance. Grey identifies unavailable comparisons. The three panels share a scale."),
+        "Figure 6. Agreement between individual runs", "Each square compares two primary predictions from the same A549 profile. Darker teal indicates a larger distance. Grey identifies unavailable comparisons. The three panels share a scale."),
     "run_figure": ("coverage", "Pass or fail for each representation and seed, separately in each of the three cell profiles",
-        "Figure 5. Quality control for all 36 primary predictions", "Each cell is one run. All nine Kekulé runs failed. In profile 2 only one of three canonical runs qualified, leaving no estimate of ordinary between-seed variation."),
+        "Figure 7. Quality control for all 36 primary predictions", "Each cell is one run. All nine Kekulé runs failed. In profile 2 only one of three canonical runs qualified, leaving no estimate of ordinary between-seed variation."),
+    "outcomes_figure": ("generation_outcomes", "Usable counts were 7, 0, 7 and 8 out of nine runs for spellings A, B, C and D, respectively",
+        "Figure 3. Outcome of all 36 primary calls", "Each bar accounts for nine runs. Four Kekulé runs reached a stop token but produced an invalid gene list. The other five reached the token ceiling."),
+    "ratio_figure": ("sampling_ratio", "The two estimable ratios are 1.26 for profile 0, traversal 1 and 1.04 for profile 1, traversal 2",
+        "Figure 4. Representation distance relative to sampling distance", "At 1×, the spelling difference equals the usual distance between canonical repeats. The 2× line marks the exploratory review threshold. The two dots represent the complete comparisons. Seven others lacked sufficient data."),
+    "agreement_figure": ("baseline_agreement", "All 17 pairs fall below the equality line. Residual Pearson correlation was lower than total-change correlation in each pair",
+        "Figure 8. Reading correlation before and after baseline subtraction", "Each point evaluates the same pair of predictions two ways. A point below the diagonal has lower correlation after subtracting the shared baseline. This held for all 17 eligible pairs. Some pairs share a run."),
+    "markers_figure": ("marker_panel", "The five cholesterol genes have zero residual throughout. ATF4 and HSPA5 have nonzero residuals in seven and five of 22 calls, respectively",
+        "Figure 9. Total and residual change across the nine predefined genes", "The diamond shows median total change. The teal segment spans the smallest and largest residual in 22 eligible calls. A teal point at zero means all 22 residuals were zero. The range describes the observed predictions."),
+    "time_figure": ("generation_time", "Generation time split between usable and failed predictions. The nine Kekulé calls used 114.5 minutes in total",
+        "Figure 10. Generation time by output quality", "The bars sum model generation time for the 36 primary calls on the L4. Failed runs used about 161 of 201 minutes. The exact replay and setup time are excluded."),
 }
+FIGURE_DATA = {"generation_outcomes":"coverage", "sampling_ratio":"ratios", "baseline_agreement":"pairs",
+               "marker_panel":"markers", "generation_time":"coverage", "coverage":"coverage",
+               "distances":"pairs", "residual_matrix":"residual_matrix"}
 DOWNLOADS = [
     ("Complete raw checkpoint, including all 37 run records and stored vectors", "Atorvastatin_v3_37.zip"),
     ("Executed Colab notebook", "Atorvastatin_v3.saved.ipynb"),
@@ -89,16 +103,25 @@ def table(caption, headings, rows):
             '<tbody>\n' + "\n".join(body) + '</tbody></table>\n</div>')
 
 
-def figure(file, alt, label, caption):
-    return (f'<figure>\n\n![{alt}](figures/{file}.svg)\n\n'
-            f'<figcaption><strong>{escape(label)}.</strong> {escape(caption)}</figcaption>\n</figure>')
+def figure(file, alt, label, caption, lang):
+    svg = f"figures/{'pl/' if lang == 'pl' else ''}{file}.svg"
+    links = [f"[{'Pobierz SVG' if lang == 'pl' else 'Download SVG'}]({svg})"]
+    if file in FIGURE_DATA:
+        links.append(f"[{'Dane wykresu' if lang == 'pl' else 'Source data'} (CSV)](analysis/{FIGURE_DATA[file]}.csv)")
+    return (f'<figure>\n\n![{alt}]({svg})\n\n<figcaption>\n\n**{label}.** {caption}\n\n'
+            '<span class="figure-tools">' + " · ".join(links) + '</span>\n\n</figcaption>\n</figure>')
 
 
 def signed(x):
     return f"{x:+.5f}".replace("-", "−") if x else "0"
 
 
-def report_values(root):
+def report_values(root, lang="en"):
+    tr = polish.display if lang == "pl" else str
+
+    def localized_table(caption, headings, rows):
+        return table(tr(caption), [tr(h) for h in headings], [[tr(cell) for cell in row] for row in rows])
+
     analysis = root / "analysis"
     outputs = root / "cloud/outputs"
     summary = json.loads((analysis / "summary.json").read_bytes())
@@ -163,22 +186,25 @@ def report_values(root):
         model_revision=experiment["model_revision"], decoder_digest=lock["decoder_weights_sha256"],
         archive_digest=digest,
     )
-    values.update({key: figure(*args) for key, args in FIGURES.items()})
-    values["smiles_list"] = "\n\n".join(f"**{letter} · {name}**\n\n`{strings[key]}`"
-                                  for key, (letter, name, _) in FORMS.items()) + f"\n\nFull InChIKey · `{chem_id}`"
+    if lang == "pl":
+        values = {k: (tr(v) if k not in ("model_revision","decoder_digest","archive_digest") else v) for k,v in values.items()}
+    for key, (file, *english) in FIGURES.items():
+        values[key] = figure(file, *(polish.FIGURE_TEXT[key] if lang == "pl" else english), lang)
+    values["smiles_list"] = "\n\n".join(f"**{letter} · {tr(name)}**\n\n`{strings[key]}`"
+        for key, (letter, name, _) in FORMS.items()) + f"\n\n{'Pełny InChIKey' if lang == 'pl' else 'Full InChIKey'} · `{chem_id}`"
     quality_rows = []
     for key, (letter, name, short) in FORMS.items():
         row = forms.loc[short]
         minutes = core.loc[core.condition == key, "seconds"].sum() / 60
         quality_rows.append([f"{letter} · {name}", f"{row.eligible:.0f} / {row.saved:.0f}",
                              int(row.terminal), int(row.token_cap), int(row.direction_conflict), f"{minutes:.1f}"])
-    values["quality_table"] = table("Quality checks and generation time for nine runs per spelling",
+    values["quality_table"] = localized_table("Quality checks and generation time for nine runs per spelling",
         ["SMILES representation", "Usable", "Reached end", "Hit ceiling", "Gene in both directions", "Minutes"], quality_rows)
-    values["effect_table"] = table("Complete expression comparisons, in normalized log1p units",
+    values["effect_table"] = localized_table("Complete expression comparisons, in normalized log1p units",
         ["Cell and alternative", "Median canonical seed RMSD", "Median matched SMILES RMSD", "Ratio"],
         [[f"A549 {p} · {FORMS[k][2]}", f"{row.canonical_median_rmsd:.5f}",
           f"{row.alternative_median_rmsd:.5f}", f"{row.ratio:.2f}×"] for (p, k), row in effects.iterrows()])
-    values["coverage_table"] = table("Availability of every prespecified expression comparison",
+    values["coverage_table"] = localized_table("Availability of every prespecified expression comparison",
         ["A549 profile", "Alternative", "Canonical seed pairs", "Matched SMILES pairs", "Ratio"],
         [[r.profile, FORMS[r.condition][2], f"{r.canonical_pairs} / 3", f"{r.matched_pairs} / 3",
           "Unavailable" if pd.isna(r.ratio) else f"{r.ratio:.2f}×"] for r in primary.itertuples()])
@@ -186,16 +212,16 @@ def report_values(root):
                 ("Cosine similarity", "cosine"), ("Signed top-25 Jaccard overlap", "top25_jaccard"),
                 ("Signed top-50 Jaccard overlap", "top50_jaccard"), ("Signed top-100 Jaccard overlap", "top100_jaccard"),
                 ("Mean absolute difference (log1p)", "mean_absolute_difference")]
-    values["agreement_table"] = table(f"Median agreement across {len(residuals)} eligible pairs",
+    values["agreement_table"] = localized_table(f"Median agreement across {len(residuals)} eligible pairs",
         ["Measure", "Total change", "Residual change"],
         [[label, f"{totals[col].median():.4f}", f"{residuals[col].median():.4f}"] for label, col in measures])
-    values["gene_table"] = table("Predefined gene panel across eligible primary predictions",
+    values["gene_table"] = localized_table("Predefined gene panel across eligible primary predictions",
         ["Gene", "Median total change", "Median residual", "Residual range", "Nonzero residual"],
         [[gene, signed(g.total_change.median()), signed(g.residual.median()),
           signed(g.residual.min()) + " to " + signed(g.residual.max()), f"{g.residual.ne(0).sum()} / {len(g)}"]
          for gene, g in panel])
     hardware = f"{lock['gpu']}, {min(s['gpu_memory_gib'] for s in sessions):.2f} GiB visible"
-    values["runtime_table"] = table("Recorded environment and verification", ["Item", "Recorded value"], [
+    values["runtime_table"] = localized_table("Recorded environment and verification", ["Item", "Recorded value"], [
         ["GPU and memory", hardware], ["Peak allocated GPU memory", f"{summary['max_peak_gib']:.2f} GiB"],
         ["CUDA / PyTorch", f"{lock['cuda']} / {env['torch']}"], ["Transformers", env["transformers"]],
         ["Transformers revision", "1fe189c0a71497891ec86fcd2a3d16d6756e0cb4"], ["RDKit in Colab", env["rdkit"]],
@@ -206,23 +232,30 @@ def report_values(root):
         *[[f"A549 profile {p['profile_index']}", p["cell_id"]] for p in experiment["profile_checks"]],
     ])
     values["references"] = '<ol class="sources">\n' + "\n".join(
-        f'<li id="ref-{key}"><a href="{escape(url)}">{escape(name)}</a>.</li>'
+        f'<li id="ref-{key}"><a href="{escape(url)}">{escape(polish.REFERENCE_NAMES[key] if lang == "pl" else name)}</a>.</li>'
         for key, name, url in REFERENCES) + "\n</ol>"
     entries = []
     for label, path in DOWNLOADS:
         file = root / path
         size = file.stat().st_size
         size_label = f"{size / 1048576:.1f} MiB" if size >= 1048576 else f"{max(1, round(size / 1024))} KiB"
-        entries.append(f"- [{label}]({path}) · {file.suffix[1:].upper()} · {size_label}")
+        if lang == "pl":
+            size_label = size_label.replace(".", ",")
+        entries.append(f"- [{tr(label)}]({path}) · {file.suffix[1:].upper()} · {size_label}")
     values["downloads"] = "\n".join(entries)
     return values
 
 
-def write_report(root):
+def write_language(root, lang):
     root = Path(root)
-    source = Template((root / "scientific_report.md.in").read_text(encoding="utf-8"))
-    body = source.substitute(report_values(root))
-    (root / "RESULTS.md").write_text(body, encoding="utf-8")
+    pl = lang == "pl"
+    suffix = ".pl" if pl else ""
+    sections_config = polish.SECTIONS if pl else SECTIONS
+    source = Template((root / f"scientific_report{suffix}.md.in").read_text(encoding="utf-8"))
+    body = source.substitute(report_values(root, lang))
+    title_part, rest = body.split("\n\n", 1)
+    md_nav = "[English](RESULTS.md) · [Polski](RESULTS.pl.md)"
+    (root / f"RESULTS{suffix}.md").write_text(f"{title_part}\n\n{md_nav}\n\n{rest}",encoding="utf-8")
     md = MarkdownIt("commonmark", {"html": True}).enable("table")
     downloadable = {path for _, path in DOWNLOADS}
 
@@ -234,13 +267,19 @@ def write_report(root):
         file = root / token.attrGet("src")
         # Preserve the aspect ratio before lazy loading to keep navigation and scrolling stable.
         _, _, width, height = ElementTree.parse(file).getroot().attrib["viewBox"].split()
-        return (f'<img src="{uri(file)}" alt="{escape(token.content, quote=True)}" '
-                f'width="{round(float(width))}" height="{round(float(height))}" loading="lazy" decoding="async">')
+        img = (f'<img src="{uri(file)}" alt="{escape(token.content, quote=True)}" '
+               f'width="{round(float(width))}" height="{round(float(height))}" loading="lazy" decoding="async">')
+        small = root / "figures/mobile" / file.relative_to(root/"figures")
+        if small.is_file():
+            _, _, narrow_width, narrow_height = ElementTree.parse(small).getroot().attrib["viewBox"].split()
+            return (f'<picture><source media="(max-width: 600px)" srcset="{uri(small)}" '
+                    f'width="{round(float(narrow_width))}" height="{round(float(narrow_height))}">{img}</picture>')
+        return img
 
     def link(tokens, i, options, env):
         token = tokens[i]
         destination = token.attrGet("href")
-        if destination in downloadable:
+        if destination in downloadable or (destination.startswith("figures/") and destination.endswith(".svg")):
             file = root / destination
             token.attrSet("download", "panobinostat_pilot.md" if destination == "../followup/RESULTS.md" else file.name)
             token.attrSet("href", uri(file))
@@ -249,31 +288,41 @@ def write_report(root):
     def heading(tokens, i, options, env):
         token = tokens[i]
         if token.tag == "h2":
-            token.attrSet("id", SECTIONS[tokens[i + 1].content][0])
+            token.attrSet("id", sections_config[tokens[i + 1].content][0])
         return md.renderer.renderToken(tokens, i, options, env)
 
     def table_open(tokens, i, options, env):
-        return '<div class="table-scroll" role="region" aria-label="Experimental controls" tabindex="0"><table><caption>What each comparison can tell us</caption>\n'
+        label = "Porównania kontrolne" if pl else "Experimental controls"
+        caption = "Co pozwala ocenić każde porównanie?" if pl else "What each comparison can tell us"
+        return f'<div class="table-scroll" role="region" aria-label="{label}" tabindex="0"><table><caption>{caption}</caption>\n'
 
     md.renderer.rules.update(image=image, link_open=link, heading_open=heading, table_open=table_open,
                              table_close=lambda *args: '</table></div>\n')
     title, deck, abstract, sections = body.split("\n\n", 3)
     title = title.removeprefix("# ")
-    nav = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in SECTIONS.values())
+    nav = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in sections_config.values())
+    languages = "".join(f'<a href="{file}" hreflang="{code}" lang="{code}"' +
+                        (' aria-current="page"' if code == lang else '') + f'>{label}</a>'
+                        for code,file,label in (("en","RESULTS.html","English"),("pl","RESULTS.pl.html","Polski")))
     style = (root / "report.css").read_text(encoding="utf-8")
     html = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A controlled CellGemma study of four equivalent atorvastatin SMILES strings, with complete results, methods, figures and raw evidence.">
-<title>{escape(title)} | Atorvastatin study</title><style>{style}</style></head>
-<body><a class="skip" href="#results">Skip to results</a><main id="top">
-<header class="hero"><div class="byline"><span>Computational pharmacology</span><time datetime="2026-12-08">8 December 2026</time></div>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{escape(deck)}">
+<title>{escape(title)}</title><style>{style}</style></head>
+<body><a class="skip" href="#results">{'Przejdź do wyników' if pl else 'Skip to results'}</a><main id="top">
+<header class="hero"><div class="byline"><span>{'Farmakologia obliczeniowa' if pl else 'Computational pharmacology'}</span><div class="edition"><time datetime="2026-12-08">{'8 grudnia 2026' if pl else '8 December 2026'}</time><div class="languages" role="navigation" aria-label="{'Język raportu' if pl else 'Report language'}">{languages}</div></div></div>
 <h1>{escape(title)}</h1><p class="deck">{escape(deck)}</p>
-<div class="abstract"><h2>Study summary</h2>{md.render(abstract)}</div></header>
-<nav aria-label="Report contents">{nav}</nav><article aria-label="Scientific report">
+<div class="abstract"><h2>{'Streszczenie' if pl else 'Study summary'}</h2>{md.render(abstract)}</div></header>
+<nav aria-label="{'Spis treści' if pl else 'Report contents'}">{nav}</nav><article aria-label="{'Raport naukowy' if pl else 'Scientific report'}">
 {md.render(sections)}</article>
-<footer><span>CellGemma · Atorvastatin free acid · A549</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>CellGemma · {'Atorwastatyna w postaci wolnego kwasu' if pl else 'Atorvastatin free acid'} · A549</span><a href="#top">{'Na początek' if pl else 'Back to top'} ↑</a></footer>
 </main></body></html>"""
-    (root / "RESULTS.html").write_text(html, encoding="utf-8")
+    (root / f"RESULTS{suffix}.html").write_text(html, encoding="utf-8")
+
+
+def write_report(root):
+    for lang in ("en", "pl"):
+        write_language(root, lang)
 
 
 if __name__ == "__main__":

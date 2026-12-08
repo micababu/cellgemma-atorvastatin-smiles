@@ -73,7 +73,14 @@ Prompts contained $token_min–$token_max input tokens. We sampled one predictio
 
 All **$n_primary primary runs** finished acquisition. **$n_pass passed** expression quality checks and **$n_failed failed**. The three aromatic strings together produced $aromatic_pass usable profiles in $aromatic_runs runs. The Kekulé string yielded $kekule_pass in $per_form, across the same three seeds and three starting profiles. Its four runs that reached an end token still failed checks on the generated gene list.
 
+$outcomes_figure
+
+<details>
+<summary>Inspect counts, overlapping failure reasons and generation time by spelling</summary>
+
 $quality_table
+
+</details>
 
 “Reached end” means that the last generated token was a recognized terminator. A run can hit the ceiling and also assign a gene both directions, so the failure columns can overlap. Termination alone was insufficient for a usable result. Across the four strings, $n_capped runs reached the token ceiling and $ended_failed more reached an end token but failed expression quality checks.
 
@@ -81,18 +88,20 @@ $quality_table
 
 Of the **nine planned comparisons** (three alternatives in each of three profiles), **$n_estimable** had complete data. In profile 0, rewriting the molecule as traversal 1 moved the predicted expression profile $ratio_c times as far as changing the seed with canonical SMILES. In profile 1, the corresponding value for traversal 2 was $ratio_d. Both were below the twofold review threshold, and both passed the minimum response-strength check.
 
+$ratio_figure
+
 $effect_table
 
 **How to read the first row.** The median matched distance was $example_alt. Repeating the canonical input with different seeds gave a median distance of $example_sampling. Dividing the first by the second gives $ratio_c. The two spellings therefore differed by about $extra_c% more than the canonical repeats on this distance measure. Three seeds give a limited estimate of that reference.
 
-$distances_figure
-
-The seven missing ratios constrain the answer. Kekulé supplied no eligible pairs. Profile 2 had only one eligible canonical run, so it supplied no between-seed reference. Other incomplete comparisons had only one or two matched pairs. We retained those individual distances in the figure and data. A failed output has no numerical expression difference to report.
+The seven missing ratios constrain the answer. Kekulé supplied no eligible pairs. Profile 2 had only one eligible canonical run, so it supplied no between-seed reference. Other incomplete comparisons had only one or two matched pairs. Those individual distances remain available in the figures and data below. A failed output has no numerical expression difference to report.
 
 <details>
 <summary>Inspect all nine planned comparisons and every call by profile and seed</summary>
 
 $coverage_table
+
+$distances_figure
 
 $matrix_figure
 
@@ -106,7 +115,14 @@ The canonical profile 0 replay reproduced **all $replay_tokens generated tokens*
 
 Across $n_pairs eligible canonical-seed or matched-seed pairs, median Pearson correlation fell from **$pearson_total for total change to $pearson_residual for residual change**. The signed overlap of the 50 largest changes also fell. A screening team that ranks genes from the full predictions would therefore see more agreement than one that asks which genes each prompt moved beyond the common baseline.
 
+$agreement_figure
+
+<details>
+<summary>Inspect the correlations, signed gene overlaps and distances</summary>
+
 $agreement_table
+
+</details>
 
 Signed Jaccard overlap counts genes shared in the same direction and divides by all distinct signed genes across the two lists. A value of 1 means identical lists. The table gives descriptive medians across the same $n_pairs pairs. Some pairs share a run. Removing same-direction gene repeats changed the two estimable ratios to **$dedup_c and $dedup_d**, respectively. The interpretation relative to the review threshold was unchanged.
 
@@ -117,6 +133,8 @@ The five predefined cholesterol-homeostasis genes were **HMGCR, LDLR, PCSK9, HMG
 SREBP regulation of cholesterol biosynthesis motivated the panel. Atorvastatin inhibits the HMG-CoA reductase enzyme encoded by HMGCR. The model output describes RNA expression. Testing enzyme inhibition requires an activity measurement. <sup>[7](#ref-reactome), [8](#ref-target)</sup>
 
 Among the four stress markers, ATF4 had a nonzero residual in **$atf4_count of $n_pass** runs and HSPA5 in **$hspa5_count of $n_pass**. Each had both positive and negative residuals across runs. DDIT3 and HMOX1 had zero residual throughout. These are outputs of the decoder in A549 lung cancer cell profiles. Interpreting them as hepatic responses, changes in enzyme activity or evidence of drug efficacy would require different measurements.
+
+$markers_figure
 
 <details>
 <summary>Inspect total and residual changes for all nine predefined genes</summary>
@@ -132,6 +150,8 @@ Values use normalized log1p expression units. The range spans eligible primary c
 **When registering a compound, standardize its text and preserve its identity.** Keep the submitted SMILES, the canonical isomeric SMILES, the full InChIKey, the chemical form and the RDKit version. Here, canonicalization reduced $raw_prompts distinct prompts to $canonical_prompts, one per A549 profile. The measured benefit was identical input for equivalent structures. Canonical SMILES still failed in $canonical_failed of $per_form runs. A paired test of the original and normalized inputs would be needed to quantify any improvement in output consistency.
 
 **Before scoring a compound, check whether the prediction can be scored.** Record the stop reason, contradictory genes and reconstruction status alongside the score. For the nine Kekulé runs here, the appropriate screening result is “no usable prediction.” Assigning a score of zero would turn a generation problem into an apparent lack of drug activity. Counting elapsed generation time across primary runs, failed calls used **$failed_minutes of $primary_minutes minutes ($failed_share%)** on this L4. The failure rate matters for both coverage and compute planning.
+
+$time_figure
 
 **When selecting genes for an assay, compare against the baseline and repeat the prediction.** Inspect the residual direction and magnitude for each seed and starting profile. HMGCR’s positive total change in this study gives no additional model-derived reason to prioritize that transcript. A gene with a repeatable residual across eligible runs would be a candidate for experimental follow-up. Report the failed runs alongside any such shortlist.
 

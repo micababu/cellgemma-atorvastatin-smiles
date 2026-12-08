@@ -33,7 +33,7 @@ python atorvastatin/analyze.py atorvastatin/Atorvastatin_v3_37.zip recomputed
 
 The preparation script verifies the raw archive checksum, restores the exact source records and fetches the pinned tokenizer, configuration and small Tahoe decoder. It checks each downloaded asset against the archived SHA-256. With a local model snapshot, use `python prepare_reanalysis.py --snapshot PATH_TO_SNAPSHOT`. To inspect the raw files alone, `python prepare_reanalysis.py --only-extract` uses only the Python standard library.
 
-Compare the six CSVs and `summary.json` in `recomputed/` with the [deposited analysis](../atorvastatin/analysis). The study audit independently reapplies the official expression decoder to eligible runs. The deposited QC-by-representation table and result figures can be regenerated with `python atorvastatin/report.py`. The already generated HTML can be rebuilt with `python atorvastatin/scientific_report.py` after preparation.
+Compare the six CSVs and `summary.json` in `recomputed/` with the [deposited analysis](../atorvastatin/analysis). The study audit independently reapplies the official expression decoder to eligible runs. Run `python atorvastatin/report.py` to regenerate the outcome tables, figures and reports. To rebuild just the English and Polish HTML and Markdown reports from the saved figures and tables, run `python atorvastatin/scientific_report.py` after preparation. Both HTML editions embed ten figures, the underlying data and the executed notebook. The five additional quantitative charts have compact layouts for narrow screens. [English report](../atorvastatin/RESULTS.md) · [Raport po polsku](../atorvastatin/RESULTS.pl.md)
 
 ## Rerun inference
 
