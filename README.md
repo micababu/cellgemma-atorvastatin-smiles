@@ -13,7 +13,7 @@ Only **two of nine** planned expression comparisons had all the required pairs. 
 | What you want to inspect | Where to go |
 |---|---|
 | Read the scientific report on GitHub | [English](atorvastatin/RESULTS.md) · [Polski](atorvastatin/RESULTS.pl.md) |
-| Download a complete HTML report for offline reading | [English HTML](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/RESULTS.html) · [Polski HTML](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/RESULTS.pl.html) |
+| Download both complete HTML reports, figures and data for offline reading | [Download the bilingual study (ZIP)](https://github.com/micababu/cellgemma-atorvastatin-smiles/archive/refs/tags/v1.1.0.zip). Extract it and open `atorvastatin/RESULTS.html` (English) or `atorvastatin/RESULTS.pl.html` (polski). |
 | Find the raw output, vectors and analysis tables | [Public data and file guide](data/README.md) |
 | Understand the controls, QC rules, metric and protocol amendments | [Methods and reproducibility](methods/README.md) |
 | Inspect the actual cloud execution | [Executed notebook](atorvastatin/Atorvastatin_v3.saved.ipynb) |
