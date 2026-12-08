@@ -1,0 +1,14 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 6918837,
+        "MolecularFormula": "C21H23N3O2",
+        "SMILES": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)/C=C/C(=O)NO",
+        "InChIKey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+        "Charge": 0,
+        "Title": "Panobinostat"
+      }
+    ]
+  }
+}

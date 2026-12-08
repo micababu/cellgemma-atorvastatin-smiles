@@ -1,0 +1,4 @@
+call,gpu,tokens,seconds,peak_GiB,end,last_id,eligible,shared_prefix_with_L4,sampled_steps,steps_with_end_possible,best_end_rank,highest_filtered_end_probability,conflicting_genes,official_residual_max_abs_error
+atorvastatin__p0__reference_aromatic__s101,NVIDIA L4,1745,162.388612405,15.063382148742676,True,1,True,1745,16,0,3,0.0,,2.682209014892578e-07
+panobinostat__p0__reference_aromatic__s101,NVIDIA L4,12200,1137.063944816,15.053631782531738,False,262672,False,8192,100,0,3,0.0,JCAD|PAQR5|TPI1,
+panobinostat__p0__reference_aromatic__s101__replay,NVIDIA L4,12200,1129.372770486,15.058455467224121,False,262672,False,8192,100,0,3,0.0,JCAD|PAQR5|TPI1,

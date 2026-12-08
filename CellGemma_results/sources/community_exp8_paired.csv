@@ -1,0 +1,4 @@
+community_profile,canonical_score,reordered_score,ethanol_score,canonical_reordered_signed_list_jaccard,ethanol_reordered_same_ranked_lists,ethanol_reordered_jaccard
+32,0.05294,0.00665,0.00665,0.08108108108108109,False,0.23711340206185566
+94,0.0332,-0.00222,-0.00222,0.14285714285714285,False,0.18811881188118812
+3,0.04367,0.00254,0.00254,0.034482758620689655,False,0.25

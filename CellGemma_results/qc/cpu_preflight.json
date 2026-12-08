@@ -1,0 +1,44 @@
+{
+  "frozen_experiment_sha256": "78654cfa37ddc1c8e7a4e7ed98a1adc0dc590e5fcad30c914d0c06c7cc5a2c61",
+  "status": "passed",
+  "official_reconstruction_fixtures": 12,
+  "synthetic_outputs_in_study": 0,
+  "recognized_model_type": "gemma4_text",
+  "tokenizer_class": "GemmaTokenizer",
+  "stop_ids": [
+    1,
+    106
+  ],
+  "primary_prompts": 24,
+  "unique_raw_prompts": 24,
+  "unique_canonicalized_prompts": 6,
+  "token_range": [
+    4128,
+    4168
+  ],
+  "normalized_prompt_and_ids_equal": true,
+  "cell_contexts": [
+    "95_006_105-lib_1873",
+    "96_177_108-lib_1873",
+    "96_165_083-lib_1882"
+  ],
+  "decoder_genes": 19720,
+  "local_environment": {
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.3.3",
+      "rdkit": "2026.9.3",
+      "torch": "2.9.1",
+      "transformers": "5.27.0.dev0",
+      "accelerate": null,
+      "safetensors": "0.8.0",
+      "huggingface_hub": "2.6.0",
+      "matplotlib": "3.10.6"
+    }
+  },
+  "local_gpu_inventory": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA GeForce RTX 4070 Ti, 12282 MiB, 895 MiB, 621.40",
+  "local_torch_cuda": null,
+  "preflight_wall_seconds": 5.137,
+  "completed_utc": "2026-12-07T17:59:29.996411+00:00"
+}

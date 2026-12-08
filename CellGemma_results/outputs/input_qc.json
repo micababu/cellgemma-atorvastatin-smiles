@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "profile_index": 0,
+      "cell_id": "95_006_105-lib_1873",
+      "sum_expm1": 1543.0000729442788
+    },
+    {
+      "profile_index": 1,
+      "cell_id": "96_177_108-lib_1873",
+      "sum_expm1": 1542.9992023785585
+    },
+    {
+      "profile_index": 2,
+      "cell_id": "96_165_083-lib_1882",
+      "sum_expm1": 1542.998064036551
+    }
+  ],
+  "genes": 19720
+}

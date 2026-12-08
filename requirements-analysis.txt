@@ -1,0 +1,12 @@
+# CPU analysis versions used for the published tables, separate from the Colab runtime.
+numpy==2.3.3
+pandas==2.3.2
+scipy==1.15.3
+torch==2.9.1
+transformers @ git+https://github.com/huggingface/transformers.git@1fe189c0a71497891ec86fcd2a3d16d6756e0cb4
+rdkit==2026.9.3
+safetensors==0.8.0
+huggingface_hub==2.6.0
+matplotlib==3.10.6
+markdown-it-py==3.0.0
+PyMuPDF==1.26.0

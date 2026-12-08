@@ -1,0 +1,5 @@
+representation,planned,saved,terminal,token_cap,direction_conflict,eligible,median_tokens
+Canonical,9,9,8,1,2,7,1745.0
+Kekulé,9,9,4,5,8,0,12200.0
+Traversal 1,9,9,9,0,2,7,1009.0
+Traversal 2,9,9,8,1,1,8,1021.0

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "verified_on": "2026-12-07",
+  "verification": "Exact isomeric SMILES and complete InChIKey transcribed from the cited PubChem parent-compound pages. Molecular identity was also checked with RDKit 2026.09.3. No salt removal, neutralization, tautomer conversion or stereochemistry removal was applied.",
+  "compounds": {
+    "atorvastatin": {
+      "display_name": "Atorvastatin",
+      "chemical_form": "Neutral parent free acid, specified (3R,5R) stereochemistry",
+      "pubchem_cid": 60823,
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/60823",
+      "source_property": "SMILES (with stereochemistry; not Connectivity SMILES)",
+      "source_software": "OEChem 4.2.0; PubChem release 2025.09.15",
+      "verified_on": "2026-12-07",
+      "smiles": "CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+      "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+      "formula": "C33H35FN2O5",
+      "formal_charge": 0,
+      "fragment_count": 1
+    },
+    "panobinostat": {
+      "display_name": "Panobinostat",
+      "chemical_form": "Neutral parent with specified E double-bond stereochemistry",
+      "pubchem_cid": 6918837,
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6918837",
+      "source_property": "SMILES (with stereochemistry; not Connectivity SMILES)",
+      "source_software": "OEChem 4.2.0; PubChem release 2025.09.15",
+      "verified_on": "2026-12-07",
+      "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)/C=C/C(=O)NO",
+      "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+      "formula": "C21H23N3O2",
+      "formal_charge": 0,
+      "fragment_count": 1
+    }
+  }
+}

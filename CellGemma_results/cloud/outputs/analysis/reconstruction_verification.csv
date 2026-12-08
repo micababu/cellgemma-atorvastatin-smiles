@@ -1,0 +1,4 @@
+run_id,eligible,decoded_text_matches_ids,gen_tokens,terminal_id,official_predicted_max_abs_error,official_change_max_abs_error,official_residual_max_abs_error,dedup_change_max_abs_error,dedup_residual_max_abs_error,reconstruction_qc
+panobinostat__p0__reference_aromatic__s101,False,True,8192,271688,,,,,,ineligible
+panobinostat__p0__reference_aromatic__s101__replay,False,True,8192,271688,,,,,,ineligible
+atorvastatin__p0__reference_aromatic__s101,True,True,1745,1,2.384185791015625e-07,2.384185791015625e-07,2.682209014892578e-07,2.384185791015625e-07,2.980232238769531e-07,pass

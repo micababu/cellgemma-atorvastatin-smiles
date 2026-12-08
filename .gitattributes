@@ -1,0 +1,3 @@
+# The acquisition receipts and official notebook are verified against their original bytes.
+* -text
+*.py diff=python

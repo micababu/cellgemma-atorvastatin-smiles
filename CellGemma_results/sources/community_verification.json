@@ -1,0 +1,32 @@
+{
+  "7A": {
+    "n": 21,
+    "tokens": {
+      "280": 21
+    },
+    "saved_stop_reasons": 0
+  },
+  "7B": {
+    "n": 18,
+    "tokens": {
+      "280": 18
+    },
+    "saved_stop_reasons": 0,
+    "n_marker_condition_means": 66,
+    "pearson": 0.9669,
+    "mae": 0.00888,
+    "mean_signed_list_jaccard": 0.2586
+  },
+  "8": {
+    "n": 18,
+    "tokens": {
+      "280": 18
+    },
+    "saved_stop_reasons": 0,
+    "imported_records": 6,
+    "new_records": 12,
+    "full_graphs_match": true,
+    "mean_jaccard_vs_canonical": 0.08614032751963786,
+    "identical_ranked_lists_vs_ethanol": 0
+  }
+}

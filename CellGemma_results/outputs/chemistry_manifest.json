@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-07T16:30:21.673822+00:00",
+  "rdkit_version": "2026.09.3",
+  "random_seed": 20261207,
+  "source_fixture_sha256": "19720668f76e518044404ba7afabe098238bca50a8b44e23f056cd2cff36d254",
+  "identity_policy": "Exact parent chemical entity including stereochemistry; salts/protonation/tautomers are not silently standardized",
+  "drugs": {
+    "atorvastatin": {
+      "source": {
+        "display_name": "Atorvastatin",
+        "chemical_form": "Neutral parent free acid, specified (3R,5R) stereochemistry",
+        "pubchem_cid": 60823,
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/60823",
+        "source_property": "SMILES (with stereochemistry; not Connectivity SMILES)",
+        "source_software": "OEChem 4.2.0; PubChem release 2025.09.15",
+        "verified_on": "2026-12-07",
+        "smiles": "CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+        "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+        "formula": "C33H35FN2O5",
+        "formal_charge": 0,
+        "fragment_count": 1
+      },
+      "reference_identity": {
+        "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+        "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+        "formula": "C33H35FN2O5",
+        "formal_charge": 0,
+        "fragment_count": 1,
+        "atom_count": 41,
+        "bond_count": 44
+      },
+      "conditions": [
+        {
+          "condition_id": "reference_aromatic",
+          "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "smiles_sha256": "b6d942e5717f6a27d6b76816560b092df1a797f1e3535f05c5ba53c804928578",
+          "identity": {
+            "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+            "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+            "formula": "C33H35FN2O5",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 41,
+            "bond_count": 44
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "RDKit canonical aromatic isomeric SMILES",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "kekule",
+          "smiles": "CC(C)C1=C(C(=O)NC2=CC=CC=C2)C(-C2=CC=CC=C2)=C(-C2C=CC(F)=CC=2)N1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "smiles_sha256": "af7e4f89d1d43932bf104723edf668dda10432f6b682b9c86ee28bbd1ac1d300",
+          "identity": {
+            "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+            "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+            "formula": "C33H35FN2O5",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 41,
+            "bond_count": 44
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Fixed-traversal Kekule SMILES",
+          "method": "RDKit Kekule bond assignment inserted into unchanged canonical atom/ring traversal",
+          "atom_traversal_preserved": true,
+          "indexed_connectivity_preserved": true,
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "random_1",
+          "smiles": "c1c(NC(c2c(n(CC[C@@H](O)C[C@@H](O)CC(O)=O)c(c2-c2ccccc2)-c2ccc(cc2)F)C(C)C)=O)cccc1",
+          "smiles_sha256": "cf4cc876076b69bb076a797299ac67f95f6b51288026d6a51a7ffc85b0aab1e7",
+          "identity": {
+            "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+            "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+            "formula": "C33H35FN2O5",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 41,
+            "bond_count": 44
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Seeded randomized aromatic isomeric SMILES",
+          "random_seed": 20261207,
+          "selection_rule": "First two distinct non-reference strings from a 128-string pool generated before inference",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "random_2",
+          "smiles": "c1cc(-c2c(-c3ccc(cc3)F)n(CC[C@H](C[C@H](CC(=O)O)O)O)c(c2C(Nc2ccccc2)=O)C(C)C)ccc1",
+          "smiles_sha256": "13e7a876c087d549bdbd73ebc8253e775cb1fe210f0e476cd408a2e9683679a4",
+          "identity": {
+            "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+            "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+            "formula": "C33H35FN2O5",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 41,
+            "bond_count": 44
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Seeded randomized aromatic isomeric SMILES",
+          "random_seed": 20261207,
+          "selection_rule": "First two distinct non-reference strings from a 128-string pool generated before inference",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "pubchem_source",
+          "smiles": "CC(C)C1=C(C(=C(N1CC[C@H](C[C@H](CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+          "smiles_sha256": "8aadbd3bd8b0ae5194ee63a964f6be89e45ed4309b2d8d2141d6f44eb7ad1070",
+          "identity": {
+            "canonical_isomeric_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+            "inchikey": "XUKUURHRXDUEBC-KAYWLYCHSA-N",
+            "formula": "C33H35FN2O5",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 41,
+            "bond_count": 44
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Exact PubChem source format; both ordering and aromatic notation may differ",
+          "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/60823",
+          "source_date": "2026-12-07",
+          "duplicate_of": null
+        }
+      ],
+      "excluded_conditions": [],
+      "unique_input_strings": 5
+    },
+    "panobinostat": {
+      "source": {
+        "display_name": "Panobinostat",
+        "chemical_form": "Neutral parent with specified E double-bond stereochemistry",
+        "pubchem_cid": 6918837,
+        "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6918837",
+        "source_property": "SMILES (with stereochemistry; not Connectivity SMILES)",
+        "source_software": "OEChem 4.2.0; PubChem release 2025.09.15",
+        "verified_on": "2026-12-07",
+        "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)/C=C/C(=O)NO",
+        "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+        "formula": "C21H23N3O2",
+        "formal_charge": 0,
+        "fragment_count": 1
+      },
+      "reference_identity": {
+        "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+        "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+        "formula": "C21H23N3O2",
+        "formal_charge": 0,
+        "fragment_count": 1,
+        "atom_count": 26,
+        "bond_count": 28
+      },
+      "conditions": [
+        {
+          "condition_id": "reference_aromatic",
+          "smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "smiles_sha256": "05c10b0f215d9d91c43042be556e2022320d2cdf89dfccc14febaa3bb81542ba",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "RDKit canonical aromatic isomeric SMILES",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "kekule",
+          "smiles": "CC1[NH]C2=CC=CC=C2C=1CCNCC1C=CC(/C=C/C(=O)NO)=CC=1",
+          "smiles_sha256": "cd83d489bb5a648d03caaf39213831c5f1051de874323116986cc28913cc84ba",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Fixed-traversal Kekule SMILES",
+          "method": "RDKit Kekule bond assignment inserted into unchanged canonical atom/ring traversal",
+          "atom_traversal_preserved": true,
+          "indexed_connectivity_preserved": true,
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "random_1",
+          "smiles": "C(c1c2ccccc2[nH]c1C)CNCc1ccc(/C=C/C(=O)NO)cc1",
+          "smiles_sha256": "89e82c272e4e312d6d719550593b9441e177d389f4124fef9eb65d8207e6daf4",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Seeded randomized aromatic isomeric SMILES",
+          "random_seed": 20261207,
+          "selection_rule": "First two distinct non-reference strings from a 128-string pool generated before inference",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "random_2",
+          "smiles": "c1cc2c([nH]c(C)c2CCNCc2ccc(/C=C/C(=O)NO)cc2)cc1",
+          "smiles_sha256": "cedb35ac74c9f725015e5a627d38cf5cfcaa57695f2b45a9d3f50548b6cd4f59",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Seeded randomized aromatic isomeric SMILES",
+          "random_seed": 20261207,
+          "selection_rule": "First two distinct non-reference strings from a 128-string pool generated before inference",
+          "duplicate_of": null
+        },
+        {
+          "condition_id": "pubchem_source",
+          "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)/C=C/C(=O)NO",
+          "smiles_sha256": "cc9c6627157c9de354db086cefe2bd464066ec0515bc5323c8836726fcdf736d",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-ZHACJKMWSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": true,
+            "inchikey": true,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": true,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1",
+          "normalizes_to_reference": true,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Exact PubChem source format; both ordering and aromatic notation may differ",
+          "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6918837",
+          "source_date": "2026-12-07",
+          "duplicate_of": null
+        }
+      ],
+      "excluded_conditions": [
+        {
+          "condition_id": "tahoe_source",
+          "smiles": "CC1=C(C2=CC=CC=C2N1)CCNCC3=CC=C(C=C3)C=CC(=O)NO",
+          "smiles_sha256": "c1326208d334111a720b05b1c8e78556dd21fabee7c2f87f8d6bdba0edffe3c6",
+          "identity": {
+            "canonical_isomeric_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(C=CC(=O)NO)cc1",
+            "inchikey": "FPOHNWQLNRZRFC-UHFFFAOYSA-N",
+            "formula": "C21H23N3O2",
+            "formal_charge": 0,
+            "fragment_count": 1,
+            "atom_count": 26,
+            "bond_count": 28
+          },
+          "identity_checks": {
+            "canonical_isomeric_smiles": false,
+            "inchikey": false,
+            "formula": true,
+            "formal_charge": true,
+            "fragment_count": true,
+            "atom_count": true,
+            "bond_count": true
+          },
+          "eligible": false,
+          "normalized_smiles": "Cc1[nH]c2ccccc2c1CCNCc1ccc(C=CC(=O)NO)cc1",
+          "normalizes_to_reference": false,
+          "normalization": "RDKit parse + canonical aromatic isomeric serialization only; no chemical standardization",
+          "representation": "Exact supplied Tahoe source string; do not assume released-model training membership",
+          "source_metadata": {
+            "source_url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/viewer/drug_metadata/train?p=1",
+            "source_snapshot": "tahoe_drug_metadata.json",
+            "captured_date": "2026-12-07",
+            "note": "The deposited connectivity string omits explicit E/Z stereo; assess and exclude from strict identity comparison."
+          },
+          "exclusion_reason": "Chemical identity mismatch: canonical_isomeric_smiles, inchikey"
+        }
+      ],
+      "unique_input_strings": 5
+    }
+  }
+}

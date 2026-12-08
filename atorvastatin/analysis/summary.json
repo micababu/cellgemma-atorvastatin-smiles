@@ -1,0 +1,11 @@
+{
+  "saved": 37,
+  "primary_saved": 36,
+  "primary_eligible": 22,
+  "replay_pass": true,
+  "previous_canonical_token_match": true,
+  "estimable": 2,
+  "seconds": 12204.213284428,
+  "max_peak_gib": 15.061660289764404,
+  "archive_sha256": "a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01"
+}

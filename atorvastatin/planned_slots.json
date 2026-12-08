@@ -1,0 +1,261 @@
+[
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "reference_aromatic",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "reference_aromatic",
+    "seed": 101,
+    "replay": true
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_1",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_1",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_1",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "reference_aromatic",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "kekule",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "kekule",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_1",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "kekule",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_2",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "reference_aromatic",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "reference_aromatic",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_2",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_2",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_2",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_2",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "kekule",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "reference_aromatic",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_1",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_2",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "reference_aromatic",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_1",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "reference_aromatic",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_2",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_2",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_1",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "kekule",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "random_1",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "kekule",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 1,
+    "condition": "kekule",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "reference_aromatic",
+    "seed": 202,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "kekule",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "reference_aromatic",
+    "seed": 303,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "kekule",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 0,
+    "condition": "random_1",
+    "seed": 101,
+    "replay": false
+  },
+  {
+    "drug": "atorvastatin",
+    "profile": 2,
+    "condition": "random_2",
+    "seed": 101,
+    "replay": false
+  }
+]

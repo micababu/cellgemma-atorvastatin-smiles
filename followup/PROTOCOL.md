@@ -1,0 +1,7 @@
+# Panobinostat termination diagnostic · Protocol v2
+
+The original canonical run and replay each produced 8,192 identical tokens, no EOS, 4,096 alternating signed gene mentions and a direction conflict for TPI1. Peak allocation was 15.05 GiB on a 22.03 GiB L4. The observed stop was the configured token ceiling. Why the model kept selecting gene tokens requires a new measurement.
+
+Raise the same ceiling for every compound, representation and seed to 12,200 new tokens. With the longest archived 4,168-token input this stays inside the published 16,384-token envelope. Prefer an A100 using existing access. Hardware can change a sampled trajectory even with a fixed seed. Compare the archived L4 prefix with the new reference, and evaluate exact replay within the new GPU. Use the original cloud prompts and verify their IDs. Keep all other generation settings and scientific QC criteria, including rejection of direction conflicts.
+
+Record stop-token rank and probability under the pinned sampler during four consecutive steps per 512 and around the old limit. The observer returns the original scores and makes no random draws. Complete all three named pilot diagnostics independently. Advance only after three eligible completed, finite reconstructions and an exact prompt, token and vector replay. A different trajectory on different hardware cannot isolate the effect of budget alone. Preserve the old and new results separately.

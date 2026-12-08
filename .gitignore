@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+/atorvastatin/cloud/
+/CellGemma_results/sources/hub/
+/recomputed/

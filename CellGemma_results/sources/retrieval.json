@@ -1,0 +1,163 @@
+[
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/config.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/config.json",
+    "retrieved_utc": "2026-12-07T16:29:55.773991+00:00",
+    "sha256": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d",
+    "bytes": 2754
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/generation_config.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/generation_config.json",
+    "retrieved_utc": "2026-12-07T16:29:55.775504+00:00",
+    "sha256": "d3624decedd1d0d6eb94a14435aec476554266ab65672a5b9eff1c03920ec072",
+    "bytes": 182
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/controls_sample.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/controls_sample.json",
+    "retrieved_utc": "2026-12-07T16:29:55.772461+00:00",
+    "sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+    "bytes": 65185883
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer.json",
+    "retrieved_utc": "2026-12-07T16:29:55.775504+00:00",
+    "sha256": "5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe",
+    "bytes": 40629537
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer_config.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/tokenizer_config.json",
+    "retrieved_utc": "2026-12-07T16:29:55.774999+00:00",
+    "sha256": "089594a3924fcfd4cb1c596a7906fbf476193519e5198f780912eed02b177e42",
+    "bytes": 822
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/config.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/config.json",
+    "retrieved_utc": "2026-12-07T16:29:56.545321+00:00",
+    "sha256": "d424d3f4e6637258a8dc82788c0d508d5cda845ce1c8eb2e77f368205a9714ce",
+    "bytes": 68
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/model.safetensors",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/model.safetensors",
+    "retrieved_utc": "2026-12-07T16:29:56.545321+00:00",
+    "sha256": "69715e94f9bb6b8f730ead78c64cd1236086784f7f8572ce6aa0fa6e0f6754a0",
+    "bytes": 12100
+  },
+  {
+    "file": "hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/mean_delta_global.json",
+    "url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/decoders/tahoe/mean_delta_global.json",
+    "retrieved_utc": "2026-12-07T16:29:56.563627+00:00",
+    "sha256": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+    "bytes": 680602
+  },
+  {
+    "file": "community/README.md",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/README.md",
+    "retrieved_utc": "2026-12-07T16:29:57.252179+00:00",
+    "sha256": "adae74af85ce9372c5c234333c94bc6ca6fb89440f12cefde3cd3f9c0eeab410",
+    "bytes": 33310
+  },
+  {
+    "file": "community/LICENSE",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/LICENSE",
+    "retrieved_utc": "2026-12-07T16:29:57.326307+00:00",
+    "sha256": "47f7557abd9754b5d9bb225b54326aeb955e725c82fab5d2431f7ec659b46921",
+    "bytes": 823
+  },
+  {
+    "file": "community/scripts/run_exp7a_name_vs_smiles_audit.py",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/scripts/run_exp7a_name_vs_smiles_audit.py",
+    "retrieved_utc": "2026-12-07T16:29:57.748550+00:00",
+    "sha256": "d31e37eb1dbb7bcdf6d4aac92a31007112dae6a2faac7e37b3d8cb18cf876a3e",
+    "bytes": 12795
+  },
+  {
+    "file": "community/scripts/run_exp7b_k562_4bit_benchmark.py",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/scripts/run_exp7b_k562_4bit_benchmark.py",
+    "retrieved_utc": "2026-12-07T16:29:58.085527+00:00",
+    "sha256": "334f6aaffbb89de65f7d2d2bf51424bb20db5b286e68ee29d3cb0e5232b5961d",
+    "bytes": 12035
+  },
+  {
+    "file": "community/scripts/run_exp8_sar_smiles_audit.py",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/scripts/run_exp8_sar_smiles_audit.py",
+    "retrieved_utc": "2026-12-07T16:29:58.435375+00:00",
+    "sha256": "494a975bdb238f312acb2c1dc29fa980ce0a90e60ae83a4371675b87deaf1e8a",
+    "bytes": 13564
+  },
+  {
+    "file": "community/results/exp6b_crispr_hdac_results.json",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/results/exp6b_crispr_hdac_results.json",
+    "retrieved_utc": "2026-12-07T16:34:56.913984+00:00",
+    "sha256": "8836ccf7d66d1f73cab0feb5c742172c8982ed7aa1ef358b1f918e9bc74835f7",
+    "bytes": 27490
+  },
+  {
+    "file": "community/results/exp7a_name_vs_smiles_results.json",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/results/exp7a_name_vs_smiles_results.json",
+    "retrieved_utc": "2026-12-07T16:29:58.760866+00:00",
+    "sha256": "8ad365b1683a705209db3c10818125fc9366f475abd8cb43e12da9c49b9724aa",
+    "bytes": 42045
+  },
+  {
+    "file": "community/results/exp7b_k562_4bit_vs_bf16_results.json",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/results/exp7b_k562_4bit_vs_bf16_results.json",
+    "retrieved_utc": "2026-12-07T16:29:59.116527+00:00",
+    "sha256": "18da47c8e39fa707f9cc43e940dec3e78d3372cbe023cac5ae4dab32966bb39d",
+    "bytes": 29035
+  },
+  {
+    "file": "community/results/exp8_sar_smiles_results.json",
+    "url": "https://raw.githubusercontent.com/tinhnhatpham/cellgemma-8gb-immunotherapy/ac4b60606280315c5996c4a641777cf1b75c8c52/results/exp8_sar_smiles_results.json",
+    "retrieved_utc": "2026-12-07T16:29:59.437152+00:00",
+    "sha256": "6287f2164207d57e4d6c9738d12ecf71e58d1a26816a37e2e92b998257a21c05",
+    "bytes": 36621
+  },
+  {
+    "file": "official/cellgemma-inference.ipynb",
+    "url": "https://raw.githubusercontent.com/google-gemma/docs/13cc94d8f2be8935226d4e050dcba35b06b41374/docs/notebooks/cellgemma-inference.ipynb",
+    "retrieved_utc": "2026-12-07T16:30:00.141958+00:00",
+    "sha256": "a1cae04c206fdb735621d0afe1d14039dbb33823659c435a97ee4e4c17737fba",
+    "bytes": 21953
+  },
+  {
+    "file": "official/model_metadata.json",
+    "url": "https://huggingface.co/api/models/google/cellgemma-e4b/revision/6212145e0131d3744171739ea5232afc6aaa7c76",
+    "retrieved_utc": "2026-12-07T16:30:00.303874+00:00",
+    "sha256": "2d30f8c9059db5aed554acbf1cebfc21818e72f812be9fc85b77fe864fc7136d",
+    "bytes": 4255
+  },
+  {
+    "file": "official/tahoe_metadata.json",
+    "url": "https://huggingface.co/api/datasets/tahoebio/Tahoe-100M",
+    "retrieved_utc": "2026-12-07T16:30:00.333599+00:00",
+    "sha256": "fe268a1204ec2792525d629e03a20986d92f966a34594c469fd0b85f6fed1786",
+    "bytes": 263750
+  },
+  {
+    "file": "official/tahoe_drug_metadata.parquet",
+    "url": "https://huggingface.co/datasets/tahoebio/Tahoe-100M/resolve/349e2a55f5538a3e73b32a06c6bdd8e9e87011e8/metadata/drug_metadata.parquet",
+    "retrieved_utc": "2026-12-07T16:42:09.684563+00:00",
+    "sha256": "7a04c7a6611e74c92253163b994ff0a47191928ee7511f1c2ca508cee0e79f28",
+    "bytes": 40475
+  },
+  {
+    "file": "pubchem/panobinostat.json",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6918837/property/SMILES,InChIKey,MolecularFormula,Charge,Title/JSON",
+    "retrieved_utc": "2026-12-07T16:30:01.304475+00:00",
+    "sha256": "744d0e29dbf253a42f4e482da0dcf5cbcdafd3e6855cfa79882b71c470078e58",
+    "bytes": 312
+  },
+  {
+    "file": "pubchem/atorvastatin.json",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/60823/property/SMILES,InChIKey,MolecularFormula,Charge,Title/JSON",
+    "retrieved_utc": "2026-12-07T16:30:01.304996+00:00",
+    "sha256": "fd1fe38500e144d5d190c758ff63858119eec1d44e46727ba86764862f790a40",
+    "bytes": 350
+  }
+]

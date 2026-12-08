@@ -1,0 +1,94 @@
+{
+  "schema_version": "cellgemma-smiles-audit-v1",
+  "created_utc": "2026-12-07T17:04:06.673289+00:00",
+  "status": "PREPARED_NO_INFERENCE",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "decoder": "tahoe",
+  "cell_line": "A549",
+  "drug_name_field": "Compound_X",
+  "doses_um": {
+    "atorvastatin": 1.0,
+    "panobinostat": 0.5
+  },
+  "core_conditions": [
+    "reference_aromatic",
+    "kekule",
+    "random_1",
+    "random_2"
+  ],
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "generation": {
+    "max_new_tokens": 8192,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "precision": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "profile_checks": [
+    {
+      "profile_index": 0,
+      "cell_id": "95_006_105-lib_1873",
+      "sum_expm1": 1543.0000729442788
+    },
+    {
+      "profile_index": 1,
+      "cell_id": "96_177_108-lib_1873",
+      "sum_expm1": 1542.9992023785585
+    },
+    {
+      "profile_index": 2,
+      "cell_id": "96_165_083-lib_1882",
+      "sum_expm1": 1542.998064036551
+    }
+  ],
+  "environment_prepare": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.4.6",
+      "rdkit": "2026.9.3",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.0.dev0",
+      "accelerate": "1.16.0",
+      "safetensors": "0.8.0",
+      "huggingface_hub": "2.6.0",
+      "matplotlib": "3.10.0"
+    }
+  },
+  "fixed_panels": {
+    "cholesterol_context_only": [
+      "HMGCR",
+      "HMGCS1",
+      "LDLR",
+      "PCSK9",
+      "SREBF2"
+    ],
+    "stress_context_only": [
+      "ATF4",
+      "DDIT3",
+      "HSPA5",
+      "HMOX1"
+    ],
+    "community_comparison_only": [
+      "CALR",
+      "HSP90AA1",
+      "HSP90B1",
+      "SMAD3"
+    ]
+  },
+  "interpretation": "Computational representation audit. No measured treatment data. No clinical or hepatic validation.",
+  "frozen_inputs_sha256": {
+    "chemistry_manifest.json": "23e45e8f2b3303781855e5cbc9bfdd4c3463e6eb5466c2f3511b24ade0661d56",
+    "controls.json": "26a9656dfc3710b2466e6c7b1d12929766917a5e6d9875234d5c663065d2857d",
+    "mean_delta_global.json": "a3fe05e634475a583e6ab3351562dc0bc5e36fba59ededf8b2b039903e25d458",
+    "decoder_config.json": "8deaa69156e0f15a72575e348a9ce726afa9c674b8f87c9fc3a03eac405d91c7"
+  }
+}

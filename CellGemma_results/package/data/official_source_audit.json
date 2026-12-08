@@ -1,0 +1,140 @@
+{
+  "audit_utc": "2026-12-07T15:40:20.353265+00:00",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "source_files": {
+    "controls_sample.json": {
+      "sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+      "bytes": 65185883
+    },
+    "generation_config.json": {
+      "sha256": "d3624decedd1d0d6eb94a14435aec476554266ab65672a5b9eff1c03920ec072",
+      "bytes": 182
+    },
+    "config.json": {
+      "sha256": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d",
+      "bytes": 2754
+    },
+    "decoders/tahoe/config.json": {
+      "sha256": "d424d3f4e6637258a8dc82788c0d508d5cda845ce1c8eb2e77f368205a9714ce",
+      "bytes": 68
+    },
+    "decoders/tahoe/mean_delta_global.json": {
+      "sha256": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+      "bytes": 680602
+    },
+    "official_notebook.ipynb": {
+      "sha256": "a1cae04c206fdb735621d0afe1d14039dbb33823659c435a97ee4e4c17737fba",
+      "bytes": 21953
+    }
+  },
+  "controls": {
+    "tahoe": {
+      "cell_line": "A549",
+      "cell_line_id": "CVCL_0023",
+      "n_profiles": 100,
+      "n_genes": 19720,
+      "cell_keys": [
+        "cell_id",
+        "prompt_sentence",
+        "expression"
+      ],
+      "first_three_ids": [
+        "95_006_105-lib_1873",
+        "96_177_108-lib_1873",
+        "96_165_083-lib_1882"
+      ],
+      "expm1_library_sum": {
+        "min": 1542.9980623046972,
+        "median": 1543.0000269041448,
+        "max": 1543.0018424608163
+      }
+    },
+    "k562": {
+      "cell_line": "K562",
+      "cell_line_id": "CVCL_0004",
+      "n_profiles": 100,
+      "n_genes": 18238,
+      "cell_keys": [
+        "cell_id",
+        "prompt_sentence",
+        "expression"
+      ],
+      "first_three_ids": [
+        "GGGACCTGTCATGGCC-1",
+        "GCCAACGTCGCAGAGA-1",
+        "GTATTTCAGGTGCATG-1"
+      ],
+      "expm1_library_sum": {
+        "min": 12141.997063044935,
+        "median": 12142.000276814673,
+        "max": 12142.003396096365
+      }
+    }
+  },
+  "generation_file": {
+    "bos_token_id": 2,
+    "do_sample": true,
+    "eos_token_id": 1,
+    "pad_token_id": 0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95,
+    "transformers_version": "5.18.0.dev0"
+  },
+  "official_generate_overrides": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "max_new_tokens": 8192,
+    "eos_token_id": "[tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids(\"<turn|>\")]",
+    "add_special_tokens": false
+  },
+  "decoder_config": {
+    "input_dim": 12,
+    "hidden_dims": [
+      32,
+      32,
+      32
+    ]
+  },
+  "decoder_gene_coverage": {
+    "n_mean_genes": 19720,
+    "n_control_genes": 19720,
+    "control_genes_missing_mean": [],
+    "mean_genes_missing_control": []
+  },
+  "official_notebook": {
+    "revision": "13cc94d8f2be8935226d4e050dcba35b06b41374",
+    "url": "https://github.com/google-gemma/docs/blob/13cc94d8f2be8935226d4e050dcba35b06b41374/docs/notebooks/cellgemma-inference.ipynb",
+    "install_cells": [],
+    "installation_note": "No package-installation code cell exists in the pinned official notebook; imports assume required packages are available. Model card suggests pip install -U transformers torch accelerate safetensors huggingface_hub but gives no minimum version."
+  },
+  "transformers_main_revision": "1fe189c0a71497891ec86fcd2a3d16d6756e0cb4",
+  "citations": [
+    "https://gemma.ai/models/cellgemma/model-card/",
+    "https://gemma.ai/models/cellgemma/inference/",
+    "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf#page=31",
+    "https://huggingface.co/google/cellgemma-e4b/blob/main/controls_sample.json"
+  ],
+  "notes": [
+    "Controls file contains A549 and K562 only; source profiles are not independent biological replicates.",
+    "Official recommended max_new_tokens is a cap: save and check natural stop vs truncation.",
+    "Returned predicted_lfc is predicted_expr minus ctrl_expr in natural-log1p normalized units.",
+    "Tahoe balanced pseudobulks contain 20 cells and are scaled to1543 counts after coding-gene alignment; supplied profiles verify that scale."
+  ],
+  "transformers_compatibility": {
+    "source_revision": "1fe189c0a71497891ec86fcd2a3d16d6756e0cb4",
+    "evidence": {
+      "configuration_auto": [],
+      "modeling_auto": [
+        "(\"gemma4_text\", \"Gemma4TextModel\"),",
+        "(\"gemma4_text\", \"Gemma4ForCausalLM\"),"
+      ],
+      "version": [
+        "__version__ = \"5.27.0.dev0\""
+      ]
+    },
+    "recommended_pin": "git+https://github.com/huggingface/transformers.git@1fe189c0a71497891ec86fcd2a3d16d6756e0cb4",
+    "scope": "Source mapping inspected; full GPU inference has not been executed."
+  }
+}

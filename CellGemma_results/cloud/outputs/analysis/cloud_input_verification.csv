@@ -1,0 +1,4 @@
+run_id,local_prompt_equal,local_token_ids_equal,cloud_saved_ids_equal_to_retokenization,control_different_rank_positions,control_overlap_of_1000,control_cutoff,control_genes_at_cutoff,baseline_different_rank_positions,baseline_overlap_of_1000,baseline_cutoff,baseline_genes_at_cutoff
+panobinostat__p0__reference_aromatic__s101,False,False,True,932,978,0.32123300433158875,179,0,1000,0.33188191056251526,1
+panobinostat__p0__reference_aromatic__s101__replay,False,False,True,932,978,0.32123300433158875,179,0,1000,0.33188191056251526,1
+atorvastatin__p0__reference_aromatic__s101,False,False,True,932,978,0.32123300433158875,179,0,1000,0.33188191056251526,1
