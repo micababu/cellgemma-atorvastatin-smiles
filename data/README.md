@@ -38,7 +38,20 @@ Omitted genes receive zero residual in the official reconstruction. They may sti
 | [markers.csv](../atorvastatin/analysis/markers.csv) | Predefined cholesterol and stress genes in the 22 strictly eligible primary outputs |
 | [duplicate_handling.csv](../atorvastatin/analysis/duplicate_handling.csv) | Sensitivity to removing same-direction gene repeats |
 | [summary.json](../atorvastatin/analysis/summary.json) | Acquisition, replay, time, memory and raw-archive checksum |
-| [Publication analysis](../atorvastatin/publication/analyze_publication.py) | Independent saved-record calculations, including the post-hoc vocabulary-filtering sensitivity |
+| [Saved-record analysis](../atorvastatin/reproduce/analyze_publication.py) | Independent saved-record calculations, including the post-hoc vocabulary-filtering sensitivity |
+
+The independent saved-record analysis also provides the following derived study tables:
+
+| File | Meaning |
+|---|---|
+| [publication_facts.json](../atorvastatin/analysis/publication_facts.json) | Machine-readable findings, chemical identity, run-level checks, reconstruction verification and provenance |
+| [publication_run_qc.csv](../atorvastatin/analysis/publication_run_qc.csv) | Strict and vocabulary-filtered eligibility for every saved call, including the separate replay |
+| [publication_qc_summary.csv](../atorvastatin/analysis/publication_qc_summary.csv) | Representation-level summaries for both QC policies |
+| [publication_pairs.csv](../atorvastatin/analysis/publication_pairs.csv) | Paired expression metrics with explicit QC-policy and vector labels |
+| [publication_ratios.csv](../atorvastatin/analysis/publication_ratios.csv) | Completeness and ratio estimates under each QC policy and reconstruction sensitivity |
+| [publication_gene_panel.csv](../atorvastatin/analysis/publication_gene_panel.csv) | Per-run cholesterol and stress-panel results |
+| [publication_gene_summary.csv](../atorvastatin/analysis/publication_gene_summary.csv) | Gene-panel summaries for each QC policy |
+| [publication_runtime.csv](../atorvastatin/analysis/publication_runtime.csv) | Generation time allocated to eligible and excluded outputs under each policy |
 
 The 17-pair correlation summary combines six within-canonical seed pairs and eleven matched-seed cross-SMILES pairs. Several pairs share a run. It must not be described as seventeen independent representation comparisons.
 
@@ -73,4 +86,4 @@ with zipfile.ZipFile("atorvastatin/Atorvastatin_v3_37.zip") as archive:
 
 This canonical call generated 1,745 tokens. HMGCR has approximately +0.00489 total change and zero residual: its apparent increase is fully accounted for by the baseline. This is an interpretation of the model output, not measured drug activity.
 
-See [methods and reproduction commands](../methods/README.md), the [English report](../atorvastatin/RESULTS.md) and [Polish report](../atorvastatin/RESULTS.pl.md).
+See [methods and reproduction commands](../methods/README.md), the [illustrated study PDF](../atorvastatin/CellGemma_Study.pdf), the [HTML report](../atorvastatin/RESULTS.html) and the [report text](../atorvastatin/RESULTS.md).

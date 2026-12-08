@@ -89,14 +89,14 @@ Pairwise distances share runs. Seeds, profiles and the 19,720 gene coordinates d
 
 ## Reanalyse the saved records without a GPU
 
-The lightweight route recalculates eligibility, timing, paired distances and the publication summaries from the saved records and vectors. It does not download model or decoder assets. From the repository root:
+The lightweight route recalculates eligibility, timing, paired distances and the study summaries from the saved records and vectors. It does not download model or decoder assets. From the repository root:
 
 ```sh
 python -m pip install numpy==2.3.5
-python atorvastatin/publication/analyze_publication.py --output recomputed/publication
+python atorvastatin/reproduce/analyze_publication.py --output recomputed/study
 ```
 
-The [executed reproduction notebook](../atorvastatin/publication/Reproduce_Study.ipynb) provides the CPU workflow. RDKit is optional for repeating chemical identity checks; install it and pass `--require-chemistry` to require those checks. The output path above keeps recomputed evidence separate from deposited facts.
+The [executed reproduction notebook](../atorvastatin/reproduce/Reproduce_Study.ipynb) provides the CPU workflow. RDKit is optional for repeating chemical identity checks; install the recorded version (`python -m pip install rdkit==2026.9.3`) and pass `--require-chemistry` to require those checks. The output path above keeps recomputed evidence separate from deposited facts. Focused software checks can be run with `python -m unittest discover -s atorvastatin/reproduce -p 'test_*.py'`.
 
 For a separate reconstruction of the saved text through the pinned decoder, create and activate a Python environment and run:
 
@@ -109,19 +109,20 @@ python atorvastatin/analyze.py atorvastatin/Atorvastatin_v3_37.zip recomputed/de
 
 This second route verifies the raw archive checksum, restores records and obtains the pinned tokenizer, configuration and small Tahoe decoder assets. It does not download the full language model. To use an existing local snapshot, pass `--snapshot PATH_TO_SNAPSHOT` to the preparation script. To extract records with the Python standard library alone, run `python prepare_reanalysis.py --only-extract`.
 
-[Saved-record publication analysis](../atorvastatin/publication/analyze_publication.py) produces the publication's quantitative evidence. [Data guide](../data/README.md)
+[Saved-record analysis](../atorvastatin/reproduce/analyze_publication.py) produces the study's quantitative evidence. [Data guide](../data/README.md)
 
-## Build the publication files
+## Rebuild the study report and figures
 
-The renderer consumes the authoritative Markdown and saved quantitative evidence:
+The [illustrated study PDF](../atorvastatin/CellGemma_Study.pdf) and [HTML report](../atorvastatin/RESULTS.html) use the same English Markdown source and saved quantitative evidence. The report includes the atorvastatin molecular structure and four SMILES strings, experimental design, output quality, expression distances, gene panel and generation time. Rebuild the figures and HTML from the repository root:
 
 ```sh
-python -m pip install -r requirements-publication.txt
-python atorvastatin/publication/build_visuals.py
-python atorvastatin/publication/build_report.py
+python -m pip install -r requirements-study.txt
+python atorvastatin/build_additional_figures.py
+python atorvastatin/build_figures.py
+python atorvastatin/build_report.py
 ```
 
-PDF generation is optional. Install WeasyPrint (`python -m pip install weasyprint==70.0`), then run `python atorvastatin/publication/build_report.py --pdf`. Playwright with its Chromium browser is also supported through `--pdf-backend chromium`. MP4 export in the visual builder uses an `ffmpeg` executable on PATH. The [document renderer](../atorvastatin/publication/build_report.py) does not require GPU inference.
+PDF generation is optional. Install WeasyPrint (`python -m pip install weasyprint==70.0`), then run `python atorvastatin/build_report.py --pdf`. Playwright with its Chromium browser is also supported through `--pdf-backend chromium`. The [document renderer](../atorvastatin/build_report.py) does not require GPU inference.
 
 ## Repeat model inference
 

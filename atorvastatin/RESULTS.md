@@ -5,7 +5,7 @@
 **Michał Babula · MOSAIC**  
 Independent exploratory computational study · 8 December 2026
 
-[English](RESULTS.md) · [Polski](RESULTS.pl.md) · [PDF](publication/CellGemma_Study.pdf)
+[Study PDF](CellGemma_Study.pdf) · [Data and methods](../methods/README.md)
 
 ## Abstract
 
@@ -25,6 +25,12 @@ This was a post-pilot single-compound study. A separate panobinostat pilot reach
 
 The molecule was **neutral atorvastatin free acid**, PubChem CID 60823, not its calcium salt. RDKit verified agreement in graph, formula, charge, fragments, stereochemistry and full InChIKey `XUKUURHRXDUEBC-KAYWLYCHSA-N`. All strings encoded a single connected graph with 41 non-hydrogen atoms, 44 bonds between those atoms and the same two specified stereocentres. The exact strings and verification records are available in the raw archive and [input verification table](input_verification.csv). [4,5]
 
+![Atorvastatin molecular structure and the four complete equivalent SMILES strings](figures/figure_1_identity.svg)
+
+**Figure 1. Four ways to write the same atorvastatin free-acid molecule.** The molecular drawing, formula, full InChIKey and all four exact strings are shown together. A uses canonical aromatic notation; B keeps A's traversal while writing explicit aromatic-ring bonds; C and D use alternative aromatic atom traversals. The checked molecular graph and absolute stereochemistry are identical.
+
+A changed `@` or `@@` symbol in a reordered SMILES does not by itself mean that the molecule's absolute stereochemistry changed: the written chirality is relative to the order in which neighboring atoms are listed. Identity was checked from the parsed structures. [5]
+
 | Code | Representation | Planned primary calls |
 |---|---|---:|
 | A | Canonical aromatic SMILES from the recorded RDKit version | 9 |
@@ -39,6 +45,10 @@ The four strings were crossed with three supplied A549 profiles and seeds 101, 2
 A separate replay repeated A, profile 0, seed 101 with identical input. Different-seed A calls measured sampling variation within each profile. Alternative strings were compared with A at matching seeds and profiles. Model, tokenizer and decoder were pinned to revision `6212145e0131d3744171739ea5232afc6aaa7c76`.
 
 Inference used native BF16 on an NVIDIA L4, temperature 0.7, top-k 64, top-p 0.95 and a maximum of 12,200 new tokens. Reconstruction used float32 on CPU. Exact environment versions, cell identifiers, prompts and hashes are documented in [methods](../methods/README.md) and the [executed notebook](Atorvastatin_v3.saved.ipynb).
+
+![Matched-seed representation comparisons and different-seed canonical controls](figures/figure_2_design.svg)
+
+**Figure 2. Separate representation differences from ordinary generation variability.** The comparison fixes the source profile and pairs each alternative with the canonical string at the same seed. Different-seed canonical pairs provide the sampling reference. The exact replay is a separate technical check, excluded from the 36 primary calls.
 
 ## 3. Reconstruction and quality checks
 
@@ -60,17 +70,17 @@ The official notebook filters signed tokens against the decoder vocabulary. We t
 | D · Aromatic traversal 2 | 8/9 | 8/9 |
 | **Total** | **22/36** | **23/36** |
 
-![Eligible outputs under strict QC and the vocabulary-filtering sensitivity](figures/publication/01_qc_yield.svg)
+![Eligible outputs under strict QC and the vocabulary-filtering sensitivity](figures/study/01_qc_yield.svg)
 
-**Figure 1. Output eligibility depends on the submitted string and the declared checks.** Each representation has nine attempts. The sensitivity retains completion, direction and numerical checks while filtering out-of-vocabulary gene tokens.
+**Figure 3. Output eligibility depends on the submitted string and the declared checks.** Each representation has nine attempts. The sensitivity retains completion, direction and numerical checks while filtering out-of-vocabulary gene tokens.
 
 The additional eligible output was **B, profile 1, seed 101**. It terminated normally and contained the out-of-vocabulary tokens `+CIMAP1B` and `+CIST1`. Filtering those two entries admitted that output. It did not supply the other two seeds required for a complete B expression contrast.
 
 Seven primary calls reached the token ceiling: one A, five B and one D. Contradictory gene directions occurred in two A, eight B, two C and one D outputs. These failure categories overlap. Their counts cannot be added to estimate the number excluded.
 
-![Run-level quality checks for the 36 primary calls](figures/publication/02_run_qc_matrix.svg)
+![Run-level quality checks for the 36 primary calls](figures/study/02_run_qc_matrix.svg)
 
-**Figure 2. All planned primary calls are retained in the analysis record.** The matrix shows representation, source profile and seed. Missing expression comparisons arise from ineligible outputs, not unperformed calls.
+**Figure 4. All planned primary calls are retained in the analysis record.** The matrix shows representation, source profile and seed. Missing expression comparisons arise from ineligible outputs, not unperformed calls.
 
 The observed B result concerns **one exact equivalent Kekulé string**, with one traversal, one compound and this prompt. It does not estimate a failure rate for all Kekulé encodings. Nor does an eligibility difference identify whether the model relies on memorized strings, learned structural features or another internal mechanism.
 
@@ -85,9 +95,9 @@ A ratio required all three matched pairs, all three reference pairs, a passing r
 | Profile 0 · C versus A | 0.011454 | 0.014375 | **1.255** |
 | Profile 1 · D versus A | 0.016607 | 0.017268 | **1.040** |
 
-![Two estimable expression ratios and seven unavailable contrasts](figures/publication/03_estimable_ratios.svg)
+![Two estimable expression ratios and seven unavailable contrasts](figures/study/03_estimable_ratios.svg)
 
-**Figure 3. Only two of nine profile-by-alternative contrasts have complete triplets.** Both ratios are below the engineering flag of 2. The remaining seven are unavailable, not zero and not evidence of equivalent predictions.
+**Figure 5. Only two of nine profile-by-alternative contrasts have complete triplets.** Both ratios are below the engineering flag of 2. The remaining seven are unavailable, not zero and not evidence of equivalent predictions.
 
 In the two complete contrasts, representation distances were of the same order as the observed canonical sampling distances. Each involves a different alternative in a different profile. Neither establishes consistency of one alternative across all profiles.
 
@@ -95,13 +105,21 @@ The vocabulary-filtering sensitivity still leaves only these two contrasts compl
 
 The exact replay reproduced **all 1,745 generated tokens and stored expression arrays**. This demonstrates reproducibility of one same-input, same-seed call on the recorded setup. It does not remove between-seed variation or establish determinism across other hardware and software.
 
+![Residual expression distances for available canonical and alternative-SMILES pairs in all three A549 profiles](figures/distances.svg)
+
+**Figure 6. Individual expression distances behind the ratio estimates.** Each point is one pair passing strict eligibility. Canonical columns compare different seeds; alternative columns compare matched seeds. The three profiles use the same vertical scale. Horizontal marks show the median where all three required distances are available; an empty column means no eligible pair, not zero distance.
+
+![Pairwise residual-expression distances with unavailable comparisons shown in grey](figures/residual_matrix.svg)
+
+**Figure 7. Within-profile distance matrices retain the unavailable comparisons.** Each square compares two primary predictions from the same source profile. Darker green means a larger residual RMS difference. Grey means the comparison is unavailable under strict QC. Pairs share runs and are descriptive, not independent biological replicates.
+
 ## 6. Generation time and the cost of excluded outputs
 
 Primary generation took **200.77 minutes**. The 22 strictly eligible calls accounted for 39.78 minutes; the 14 excluded calls accounted for **160.98 minutes, or 80.2%** of that total. The exact replay added 2.64 minutes and is excluded from these primary denominators. These timers cover generation only, excluding downloads, setup and analysis.
 
-![Primary generation time allocated to eligible and excluded outputs](figures/publication/04_runtime_allocation.svg)
+![Primary generation time allocated to eligible and excluded outputs](figures/study/04_runtime_allocation.svg)
 
-**Figure 4. Most recorded primary generation time belonged to outputs excluded by strict QC.** This is a measurement of this run and these eligibility rules, not a general estimate of CellGemma's efficiency. Under the vocabulary-filtering sensitivity, the excluded share is 79.8%.
+**Figure 8. Most recorded primary generation time belonged to outputs excluded by strict QC.** This is a measurement of this run and these eligibility rules, not a general estimate of CellGemma's efficiency. Under the vocabulary-filtering sensitivity, the excluded share is 79.8%.
 
 A prediction system's practical coverage is therefore not described by its successful outputs alone. Here, complete acquisition still produced incomplete expression comparisons. Keeping termination status and eligibility alongside prediction vectors makes that loss of coverage visible.
 
@@ -114,11 +132,15 @@ A shared baseline can raise agreement between total-change vectors. The deposite
 | Cross-SMILES, matched seed | 11 | 0.6650 | 0.4064 |
 | Canonical input, different seeds | 6 | 0.8038 | 0.6669 |
 
-![Total-change and residual correlations shown separately for cross-SMILES and canonical-seed pairs](figures/publication/05_baseline_correlations.svg)
+![Total-change and residual correlations shown separately for cross-SMILES and canonical-seed pairs](figures/study/05_baseline_correlations.svg)
 
-**Figure 5. Baseline subtraction changes the interpretation of agreement.** Pair groups are shown separately. These are post-hoc descriptive summaries; pairs reuse runs and are not independent biological observations.
+**Figure 9. Baseline subtraction changes the interpretation of agreement.** Pair groups are shown separately. These are post-hoc descriptive summaries; pairs reuse runs and are not independent biological observations.
 
 The five predefined cholesterol-panel genes—**HMGCR, HMGCS1, LDLR, PCSK9 and SREBF2**—had zero residual in all 22 strictly eligible primary outputs. This also holds for all 23 outputs under vocabulary filtering. HMGCR's approximately +0.00489 total change came entirely from the baseline. A zero residual means the decoded output added no signal for that transcript beyond the baseline; it does not show that atorvastatin lacks biological activity.
+
+![Total predicted change and decoded residual ranges in the predefined cholesterol and stress gene panel](figures/marker_panel.svg)
+
+**Figure 10. Total change and residual contribution in the predefined gene panel.** Diamonds show median total change; green segments show the observed residual range over the 22 strictly eligible primary outputs. The five cholesterol-panel genes have zero residual in every eligible run. ATF4 and HSPA5 have nonzero residuals in 7/22 and 5/22 runs, respectively. A zero residual is a property of the decoded prediction, not a measurement of biological inactivity.
 
 No atorvastatin-treated A549 measurements were used for validation. The experiment cannot determine whether these predicted directions or magnitudes are correct, whether the target enzyme was inhibited, or whether the output represents a hepatic, metabolic or clinical effect. Expression consistency and biological accuracy are separate questions.
 
@@ -142,7 +164,7 @@ A broader assessment would require more compounds and equivalent encodings, a fi
 
 All primary attempts, replay records, exact prompts, token IDs, termination records, timings and stored arrays are public. The [raw archive](Atorvastatin_v3_37.zip) has SHA-256 `a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01`.
 
-See the [data guide](../data/README.md), [full methods](../methods/README.md), [independent publication analysis](publication/analyze_publication.py), [quantitative facts](analysis/publication_facts.json) and [report renderer](publication/build_report.py). The lightweight reanalysis uses saved vectors without model downloads. A separate reconstruction route uses the saved text and small pinned decoder assets. Neither requires new GPU inference. The author is Michał Babula, MOSAIC. This report is an independent exploratory computational study.
+See the [data guide](../data/README.md), [full methods](../methods/README.md), [independent publication analysis](reproduce/analyze_publication.py), [quantitative facts](analysis/publication_facts.json) and [report renderer](build_report.py). The lightweight reanalysis uses saved vectors without model downloads. A separate reconstruction route uses the saved text and small pinned decoder assets. Neither requires new GPU inference. The author is Michał Babula, MOSAIC. This report is an independent exploratory computational study.
 
 ## References
 
