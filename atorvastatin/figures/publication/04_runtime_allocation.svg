@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="496.8pt" viewBox="0 0 756 496.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 496.8 
+L 756 496.8 
+L 756 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 166.32 372.6 
+L 687.96 372.6 
+L 687.96 176.364 
+L 166.32 176.364 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 166.32 372.6 
+L 166.32 176.364 
+" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4e625a" x="166.32" y="389.34875" transform="rotate(-0 166.32 389.34875)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 274.245517 372.6 
+L 274.245517 176.364 
+" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4e625a" x="274.245517" y="389.34875" transform="rotate(-0 274.245517 389.34875)">30</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 382.171034 372.6 
+L 382.171034 176.364 
+" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4e625a" x="382.171034" y="389.34875" transform="rotate(-0 382.171034 389.34875)">60</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 490.096552 372.6 
+L 490.096552 176.364 
+" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4e625a" x="490.096552" y="389.34875" transform="rotate(-0 490.096552 389.34875)">90</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 598.022069 372.6 
+L 598.022069 176.364 
+" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4e625a" x="598.022069" y="389.34875" transform="rotate(-0 598.022069 389.34875)">120</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #172925" x="427.14" y="408.784375" transform="rotate(-0 427.14 408.784375)">Generation time (minutes)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="158.32" y="210.75094" transform="rotate(-0 158.32 210.75094)">Canonical</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="158.32" y="256.924116" transform="rotate(-0 158.32 256.924116)">Kekulé</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="158.32" y="303.097293" transform="rotate(-0 158.32 303.097293)">Traversal 1</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="158.32" y="349.270469" transform="rotate(-0 158.32 349.270469)">Traversal 2</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 166.32 193.909807 
+L 222.038492 193.909807 
+L 222.038492 218.843322 
+L 166.32 218.843322 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 166.32 240.082984 
+L 166.32 240.082984 
+L 166.32 265.016499 
+L 166.32 265.016499 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 166.32 286.25616 
+L 208.732449 286.25616 
+L 208.732449 311.189675 
+L 166.32 311.189675 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 166.32 332.429336 
+L 211.310891 332.429336 
+L 211.310891 357.362852 
+L 166.32 357.362852 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 222.038492 193.909807 
+L 310.542251 193.909807 
+L 310.542251 218.843322 
+L 222.038492 218.843322 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 166.32 240.082984 
+L 578.098245 240.082984 
+L 578.098245 265.016499 
+L 166.32 265.016499 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 208.732449 286.25616 
+L 219.257483 286.25616 
+L 219.257483 311.189675 
+L 208.732449 311.189675 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 211.310891 332.429336 
+L 279.646949 332.429336 
+L 279.646949 357.362852 
+L 211.310891 357.362852 
+z
+" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="317.017782" y="209.18758" transform="rotate(-0 317.017782 209.18758)">40.1</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="584.573776" y="255.360757" transform="rotate(-0 584.573776 255.360757)">114.5</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="225.733014" y="301.533933" transform="rotate(-0 225.733014 301.533933)">14.7</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="286.12248" y="347.70711" transform="rotate(-0 286.12248 347.70711)">31.5</text>
+   </g>
+  </g>
+  <g id="line2d_15">
+   <path d="M 41.58 444.636 
+L 714.42 444.636 
+" style="fill: none; stroke: #c8d6cf; stroke-width: 0.8; stroke-linecap: square"/>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="31.369287" transform="rotate(-0 41.58 31.369287)">CELLGEMMA / ATORVASTATIN     FIGURE 04</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 25px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="72.674638" transform="rotate(-0 41.58 72.674638)">Most generation time produced failed-QC output</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 12.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e625a" x="41.58" y="97.967575" transform="rotate(-0 41.58 97.967575)">Time across the 36 primary calls. Model loading, downloads and the exact replay are excluded.</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="471.534669" transform="rotate(-0 41.58 471.534669)">Michał Babula / MOSAIC</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="714.42" y="471.524513" transform="rotate(-0 714.42 471.524513)">Atorvastatin 1 µM · A549 · native BF16</text>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b67a23" x="41.58" y="139.6008" transform="rotate(-0 41.58 139.6008)">80.2%</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 12.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b67a23" x="177.66" y="133.6392" transform="rotate(-0 177.66 133.6392)">161.0 min failed QC</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 12.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="427.14" y="133.6392" transform="rotate(-0 427.14 133.6392)">39.8 min eligible</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e625a" x="41.58" y="419.796" transform="rotate(-0 41.58 419.796)">Failure is an output-quality classification under the predefined audit rules; it is not a measure of drug activity.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pecd8842fec">
+   <rect x="166.32" y="176.364" width="521.64" height="196.236"/>
+  </clipPath>
+ </defs>
+</svg>

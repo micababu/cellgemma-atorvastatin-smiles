@@ -1,30 +1,48 @@
-# Does CellGemma give the same prediction for the same molecule?
+# Same molecule, different SMILES: a CellGemma study
 
-We tested four chemically equivalent ways to write **atorvastatin free acid** at 1.0 µM in three A549 lung cancer cell profiles. A SMILES string describes a molecule in text. The same atoms, bonds and stereochemistry can be written in different orders or with a different convention for aromatic bonds.
+**Michał Babula · MOSAIC**  
+Independent exploratory computational study · 8 December 2026
 
-**The clearest difference was whether a run produced a usable gene-expression profile.** Seven of nine canonical runs passed quality checks. With the same atom order written in Kekulé notation, zero of nine passed. The two other aromatic spellings passed in seven and eight of nine runs.
+This study asks whether four chemically equivalent descriptions of **atorvastatin free acid** produce comparable outputs from Google DeepMind's CellGemma. All prompts used the name **Compound_X**, a concentration of **1.0 µM**, the same three bundled **A549** source profiles and the **Tahoe** expression decoder.
 
-Only **two of nine** planned expression comparisons had all the required pairs. Their expression differences were **1.26× and 1.04×** the variation observed when repeating canonical SMILES with different seeds. Both were below the prespecified twofold engineering flag. The other seven comparisons remain unresolved. The identical-input replay matched all **1,745 generated tokens** and the saved expression vectors.
+The strongest result concerns **eligibility for analysis**. Under the study's original strict output checks, the four representations yielded **7, 0, 7 and 8 eligible outputs out of nine attempts each**. A post-hoc sensitivity analysis discarded tokens outside the decoder vocabulary, following Google's parsing step, while retaining this study's completion, direction-consistency and numerical checks. The corresponding counts were **7, 1, 7 and 8**.
 
-![Out of nine scheduled predictions per representation, seven canonical, zero Kekulé, seven traversal 1 and eight traversal 2 outputs passed expression quality checks.](atorvastatin/figures/generation_outcomes.png)
+| Representation | Original strict checks | Post-hoc vocabulary-filtering sensitivity |
+|---|---:|---:|
+| A · Canonical aromatic | 7/9 | 7/9 |
+| B · One Kekulé string, same atom order | 0/9 | 1/9 |
+| C · Aromatic traversal 1 | 7/9 | 7/9 |
+| D · Aromatic traversal 2 | 8/9 | 8/9 |
 
-## Data and methods
+These are results for **one specific string in each condition**, not failure rates for every string using a given notation. The sensitivity analysis is not a reproduction of a complete official QC policy.
 
-| What you want to inspect | Where to go |
+All **36 planned calls and one technical replay** were acquired. Under strict QC, **22 primary calls** were eligible. Only **two of nine** planned expression contrasts had the complete seed pairs required by the protocol. Their residual-distance ratios were **1.255 and 1.040**, relative to ordinary canonical-input sampling variation. Seven contrasts remain unresolved. The exact replay reproduced **1,745 generated tokens** and the saved expression vectors.
+
+![Eligibility under strict QC and the post-hoc vocabulary-filtering sensitivity](atorvastatin/figures/publication/01_qc_yield.png)
+
+## Read the study
+
+| Material | Link |
 |---|---|
-| Read the scientific report on GitHub | [English](atorvastatin/RESULTS.md) · [Polski](atorvastatin/RESULTS.pl.md) |
-| Download both complete HTML reports, figures and data for offline reading | [Download the bilingual study (ZIP)](https://github.com/micababu/cellgemma-atorvastatin-smiles/archive/refs/tags/v1.1.0.zip). Extract it and open `atorvastatin/RESULTS.html` (English) or `atorvastatin/RESULTS.pl.html` (polski). |
-| Find the raw output, vectors and analysis tables | [Public data and file guide](data/README.md) |
-| Understand the controls, QC rules, metric and protocol amendments | [Methods and reproducibility](methods/README.md) |
-| Inspect the actual cloud execution | [Executed notebook](atorvastatin/Atorvastatin_v3.saved.ipynb) |
-| Check the model, chemical identity and prior community observations | [Source audit](CellGemma_results/sources/SOURCE_AUDIT.md) |
+| Full scientific report | [English](atorvastatin/RESULTS.md) · [Polski](atorvastatin/RESULTS.pl.md) · [English PDF](atorvastatin/publication/CellGemma_Study.pdf) · [Polski PDF](atorvastatin/publication/CellGemma_Study.pl.pdf) |
+| Short article | [English](atorvastatin/publication/article.md) · [Polski](atorvastatin/publication/article.pl.md) · [English PDF](atorvastatin/publication/CellGemma_Article.pdf) · [Polski PDF](atorvastatin/publication/CellGemma_Article.pl.pdf) |
+| LinkedIn text | [English](atorvastatin/publication/linkedin_post.md) · [Polski](atorvastatin/publication/linkedin_post.pl.md) |
+| LinkedIn visual | [GIF](atorvastatin/publication/CellGemma_LinkedIn.gif) · [MP4](atorvastatin/publication/CellGemma_LinkedIn.mp4) · [Poster](atorvastatin/publication/poster.png) |
+| CPU reproduction notebook | [Reanalyse the saved records](atorvastatin/publication/Reproduce_Study.ipynb) |
+| Methods and reproduction | [Methods](methods/README.md) |
+| Raw records and analysis tables | [Data guide](data/README.md) |
+| Executed cloud notebook | [Recorded execution](atorvastatin/Atorvastatin_v3.saved.ipynb) |
+| Original study protocol | [Atorvastatin protocol](atorvastatin/PROTOCOL.md) |
+| Model, chemistry and community sources | [Source audit](CellGemma_results/sources/SOURCE_AUDIT.md) |
 
-All **36 planned atorvastatin calls and one technical replay** are in the raw archive. Twenty-two primary calls passed expression QC. Raw failed generations remain available. A failed run contributes to the failure count and has no expression score. The first public version is tagged `v1.0.0`. Edition `v1.1.0` presents the same experiment in English and Polish, with ten figures tracing the results back to the data. [File checksums](SHA256SUMS)
+Download the [complete repository ZIP](https://github.com/micababu/cellgemma-atorvastatin-smiles/archive/refs/heads/main.zip), including the self-contained English and Polish HTML reports, raw records and publication assets.
 
-## What this means in practice
+## Scope of the finding
 
-A pharmaceutical research team can use this workflow to test how often a model returns an interpretable result, how reproducible it is and which genes it moves beyond the assay’s mean-shift baseline. In all 22 eligible calls, HMGCR’s small positive total change came entirely from that baseline. This study measures computational behavior for one compound and dose. Testing biological accuracy or using the results to prioritize compounds requires matched experimental measurements.
+This is an audit of a **name-blinded computational workflow**. A549 is a lung cancer cell line. There are no matched treated-cell measurements in this study, so the results do not establish biological accuracy, hepatic pharmacology, therapeutic benefit or the model's internal mechanism.
 
-Panobinostat was evaluated in a separate pilot. Its canonical output reached both the original and extended token limits without a documented end. That pilot supplies no expression comparison between equivalent SMILES. [Separate pilot findings](followup/RESULTS.md)
+Canonicalizing the four representations produced the same tokenized prompt within each source profile. That establishes input identity after normalization; it does not establish accuracy of the resulting predictions. The separate [panobinostat pilot](followup/RESULTS.md) is archived and is not included in the atorvastatin denominators.
 
-The study used the public Google DeepMind CellGemma model and the Tahoe chemical decoder. The repository records an independent computational experiment. [Upstream sources and attribution](THIRD_PARTY_NOTICES.md)
+The raw checkpoint preserves failed and eligible generations. Under the original strict checks, excluded primary calls accounted for **80.2% of primary generation time**. This describes recorded model-generation timers, excluding setup, downloads, analysis and the technical replay.
+
+[Upstream sources and attribution](THIRD_PARTY_NOTICES.md) · [Checksums](SHA256SUMS) · [Citation metadata](CITATION.cff)

@@ -1,0 +1,9 @@
+policy,letter,condition,label,planned,eligible,completed,token_cap,direction_conflict,outside_dataset_vocabulary,malformed_tokens,median_tokens
+strict,A,reference_aromatic,Canonical aromatic,9,7,8,1,2,0,0,1745.0
+strict,B,kekule,Fixed-traversal Kekulé,9,0,4,5,8,9,0,12200.0
+strict,C,random_1,Aromatic traversal 1,9,7,9,0,2,0,0,1009.0
+strict,D,random_2,Aromatic traversal 2,9,8,8,1,1,0,0,1021.0
+vocabulary_filtered_posthoc,A,reference_aromatic,Canonical aromatic,9,7,8,1,2,0,0,1745.0
+vocabulary_filtered_posthoc,B,kekule,Fixed-traversal Kekulé,9,1,4,5,8,9,0,12200.0
+vocabulary_filtered_posthoc,C,random_1,Aromatic traversal 1,9,7,9,0,2,0,0,1009.0
+vocabulary_filtered_posthoc,D,random_2,Aromatic traversal 2,9,8,8,1,1,0,0,1021.0

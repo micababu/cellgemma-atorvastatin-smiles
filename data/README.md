@@ -1,40 +1,52 @@
 # Study data
 
-The primary dataset contains **36 atorvastatin runs and one exact replay**. Every planned call was acquired. The 22 primary runs that passed expression quality checks contribute to the expression analysis. The replay is a technical control and is excluded from all primary denominators.
+The primary dataset contains **all 36 planned atorvastatin calls and one exact replay**. The original strict rules admit 22 primary outputs. A post-hoc sensitivity that discards only out-of-vocabulary gene tokens while retaining the other study checks admits 23. The replay is a technical control and is excluded from all primary denominators.
 
-## Raw records and numerical arrays
+## Raw records
 
-[Download the complete raw checkpoint](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/Atorvastatin_v3_37.zip) · [Browse its GitHub file record](../atorvastatin/Atorvastatin_v3_37.zip)
+[Complete raw checkpoint](https://github.com/micababu/cellgemma-atorvastatin-smiles/raw/refs/heads/main/atorvastatin/Atorvastatin_v3_37.zip) · [Repository file record](../atorvastatin/Atorvastatin_v3_37.zip)
 
-SHA-256 · `a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01`
+SHA-256: `a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01`
 
 | Path inside the ZIP | Contents |
 |---|---|
-| `outputs/runs/*.json` | One record per call, including exact SMILES, cell, seed, dose, generated text, token IDs, termination, QC, generation duration and peak allocated GPU memory. |
-| `outputs/prompts/*.txt` | The exact submitted text for each call. The corresponding JSON contains the tokenized input. |
-| `outputs/vectors/*.npz` | NumPy arrays for calls with a reconstruction. Truncated calls have no vector. Some terminated failures have diagnostic arrays and remain excluded from analysis. |
-| `outputs/controls.json` | The three source profiles and the ordered vocabulary shared by the expression arrays. |
-| `outputs/chemistry_manifest.json`, `outputs/experiment.json`, `outputs/protocol_lock.json` | Chemical identity, frozen settings and integrity hashes. The study schedule identifies the four primary spellings. |
-| `outputs/sessions/*.json`, `outputs/exact_replay.json` | Physical GPU, software environment, decoder digest and replay receipt. |
+| `outputs/runs/*.json` | Exact SMILES, profile, seed, dose, generated text and token IDs, termination, original QC, generation time and GPU memory |
+| `outputs/prompts/*.txt` | Submitted prompt text; the corresponding run JSON stores tokenized input |
+| `outputs/vectors/*.npz` | Stored expression arrays for calls with reconstruction; capped calls have no arrays, and diagnostic arrays do not confer eligibility |
+| `outputs/controls.json` | Three supplied A549 profiles and the ordered gene vocabulary |
+| `outputs/chemistry_manifest.json` | Chemical forms, exact SMILES and identity checks |
+| `outputs/experiment.json`, `outputs/protocol_lock.json` | Frozen settings and integrity hashes |
+| `outputs/sessions/*.json`, `outputs/exact_replay.json` | Acquisition environment, decoder provenance and replay receipt |
 
-The vector `change` is predicted expression minus the input cell. The vector `residual` is predicted expression minus the shared mean-shift baseline. Each has 19,720 values in the order of `controls["genes"]`, on a normalized log1p scale. The full arrays and token records support independent reanalysis without GPU inference.
+The raw checkpoint and recorded protocols are preserved. Post-hoc calculations are separate derived outputs; they do not replace archived QC flags.
 
-## Analysis tables
+## Expression arrays
 
-| Table | Unit of observation and interpretation |
+Each vector has 19,720 entries ordered by `controls["genes"]`. The `change` vector is predicted expression minus the source profile. The `residual` vector is predicted expression minus the shared mean-shift baseline. Values use natural-log1p normalized-expression units, not log2 fold change.
+
+Omitted genes receive zero residual in the official reconstruction. They may still have nonzero total change because the baseline incorporates Tahoe's average shift. Failure to produce an eligible expression vector is missing information, not a zero biological response.
+
+## Deposited analyses
+
+| File | Meaning |
 |---|---|
-| [Acquisition and QC](../atorvastatin/analysis/coverage.csv) | One row per planned call, including the replay. Use `eligible` to identify interpretable expression and `reason` to inspect failures. |
-| [QC by molecular representation](../atorvastatin/analysis/qc_by_representation.csv) | One row per spelling, nine primary calls per row. Failure reasons can overlap. |
-| [Primary and sensitivity ratios](../atorvastatin/analysis/ratios.csv) | One row per profile, alternative spelling and vector type. Select `vector=residual` for the nine primary contrasts. A blank ratio is unavailable. |
-| [Pairwise measures](../atorvastatin/analysis/pairs.csv) | One row per eligible planned pair and vector type. Includes RMSD, mean absolute difference, Pearson, Spearman, cosine and signed top-gene overlap. |
-| [Residual distances](../atorvastatin/analysis/residual_matrix.csv) | Within-profile distances between eligible primary runs. The table stores one triangle, including self-pairs. |
-| [Predefined genes](../atorvastatin/analysis/markers.csv) | One row per eligible primary run and gene, with total and residual change. |
-| [Duplicate-gene sensitivity](../atorvastatin/analysis/duplicate_handling.csv) | Comparison of each eligible reconstruction with its same-direction deduplicated version. |
-| [Study summary](../atorvastatin/analysis/summary.json) | Replay status, acquisition and eligibility counts, time, memory and raw-archive checksum. |
+| [coverage.csv](../atorvastatin/analysis/coverage.csv) | One row per call, including replay; original strict eligibility, failure reasons and timing |
+| [qc_by_representation.csv](../atorvastatin/analysis/qc_by_representation.csv) | Nine primary calls per representation; failure categories can overlap |
+| [ratios.csv](../atorvastatin/analysis/ratios.csv) | Primary and sensitivity distance ratios; select `vector=residual` for the nine primary contrasts; blank means unavailable |
+| [pairs.csv](../atorvastatin/analysis/pairs.csv) | Eligible planned pairs and their distances/correlations; includes both canonical seed comparisons and cross-SMILES comparisons |
+| [residual_matrix.csv](../atorvastatin/analysis/residual_matrix.csv) | Within-profile residual distances; one triangle including self-pairs |
+| [markers.csv](../atorvastatin/analysis/markers.csv) | Predefined cholesterol and stress genes in the 22 strictly eligible primary outputs |
+| [duplicate_handling.csv](../atorvastatin/analysis/duplicate_handling.csv) | Sensitivity to removing same-direction gene repeats |
+| [summary.json](../atorvastatin/analysis/summary.json) | Acquisition, replay, time, memory and raw-archive checksum |
+| [Publication analysis](../atorvastatin/publication/analyze_publication.py) | Independent saved-record calculations, including the post-hoc vocabulary-filtering sensitivity |
 
-## Read a saved prediction
+The 17-pair correlation summary combines six within-canonical seed pairs and eleven matched-seed cross-SMILES pairs. Several pairs share a run. It must not be described as seventeen independent representation comparisons.
 
-From the repository root, this example uses only Python and NumPy.
+The sensitivity changes A/B/C/D eligibility from 7/0/7/8 to 7/1/7/8. The extra output is B, profile 1, seed 101, after filtering `+CIMAP1B` and `+CIST1`. Completion, malformed-token, contradictory-direction and numerical checks remain in force. This is a specified parser sensitivity, not a claim to have applied a complete official QC policy.
+
+## Read one prediction
+
+From the repository root, this example requires Python and NumPy:
 
 ```python
 import io
@@ -47,9 +59,18 @@ with zipfile.ZipFile("atorvastatin/Atorvastatin_v3_37.zip") as archive:
     record = json.loads(archive.read(f"outputs/runs/{run_id}.json"))
     genes = json.loads(archive.read("outputs/controls.json"))["genes"]
     assert record["primary_eligible"]
-    with np.load(io.BytesIO(archive.read(f"outputs/vectors/{run_id}.npz")), allow_pickle=False) as vectors:
+    with np.load(
+        io.BytesIO(archive.read(f"outputs/vectors/{run_id}.npz")),
+        allow_pickle=False,
+    ) as vectors:
         index = genes.index("HMGCR")
-        print(record["generated_token_count"], vectors["change"][index], vectors["residual"][index])
+        print(
+            record["generated_token_count"],
+            vectors["change"][index],
+            vectors["residual"][index],
+        )
 ```
 
-This canonical run generated 1,745 tokens. HMGCR has a total change of approximately +0.00489 and a residual of zero. [Full methods](../methods/README.md)
+This canonical call generated 1,745 tokens. HMGCR has approximately +0.00489 total change and zero residual: its apparent increase is fully accounted for by the baseline. This is an interpretation of the model output, not measured drug activity.
+
+See [methods and reproduction commands](../methods/README.md), the [English report](../atorvastatin/RESULTS.md) and [Polish report](../atorvastatin/RESULTS.pl.md).

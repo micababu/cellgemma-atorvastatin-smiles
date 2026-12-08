@@ -30,6 +30,6 @@ The larger allowance did not resolve panobinostat's termination or direction con
 
 [Protocol amendment](PROTOCOL.md) · [Measured pilot CSV](measured/pilot_comparison.csv) · [Observed token ranks](measured/stop_token_ranks.pdf) · [Complete raw Colab checkpoint](CellGemma_v2_pilot.zip) · [Original experiment](../CellGemma_results/qc/PILOT_DIAGNOSIS.md)
 
-To reproduce the diagnostic tables and figures in the original project's local environment, run `python followup/analyze_v2.py followup/CellGemma_v2_pilot.zip` followed by `python followup/write_report.py`. The two branches share the pinned source evidence in CellGemma_results.
+The deposited diagnostic CSV and token-rank figure are provided with the raw Colab checkpoint. The main atorvastatin comparison is documented in the [study report](../atorvastatin/RESULTS.md); its CPU reanalysis is described in [Data and methods](../methods/README.md). Both studies share the [pinned source evidence](../CellGemma_results/sources/SOURCE_AUDIT.md).
 
 Cloud checkpoint SHA-256 `50354649a230ecd4baa0b60ca6f50bb33d47cc85d68ee55fb31068b9fea22b02`.

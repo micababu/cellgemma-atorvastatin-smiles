@@ -1,51 +1,75 @@
-# Does a Virtual Cell Recognize the Same Molecule Twice?
+# Same molecule, different output eligibility: an atorvastatin test of CellGemma
 
-## Executive summary
+**Michał Babula · MOSAIC**  
+Independent exploratory computational study · 8 December 2026
 
-Changing how we wrote atorvastatin changed how often CellGemma produced an interpretable prediction. Seven of nine calls using canonical aromatic SMILES passed our expression checks. None of nine using the equivalent Kekulé string passed. A different question was harder to answer. In the two comparisons with enough valid predictions, changing atom traversal produced residual-expression differences 1.26 and 1.04 times the model’s own sampling variation. Seven other planned comparisons lacked the complete data needed to estimate that ratio.
+[Full report](../RESULTS.md) · [Article PDF](CellGemma_Article.pdf) · [Polski](article.pl.md)
 
-## Why molecular representation matters
+A small experiment with CellGemma produced a result that matters before any biological interpretation: chemically equivalent descriptions of the same drug differed in how often their outputs qualified for analysis.
 
-SMILES records a molecule as a line of text. One can start at different atoms or write aromatic bonds in different ways while preserving the molecule and its stereochemistry. A text model can consequently receive different token sequences for the same drug. CellGemma generates signed gene lists from a cell profile and a perturbation prompt. A separate decoder reconstructs continuous expression. Both stages matter when assessing the output.¹˒²
+Four SMILES strings described atorvastatin free acid with the same molecular graph and stereochemistry. Each was submitted under the generic name `Compound_X`, at 1 µM, using three supplied A549 cell profiles and three sampling seeds. All 36 planned calls were executed and saved, alongside one exact technical replay.
 
-## Research question
+Under the study's original strict quality checks, the four strings produced **7/9, 0/9, 7/9 and 8/9 eligible outputs**. Filtering out-of-vocabulary gene tokens in a separate post-hoc analysis changed the counts to **7/9, 1/9, 7/9 and 8/9**.
 
-We asked whether equivalent strings change a prediction more than resampling the identical canonical input. A community study reported different panobinostat marker scores from two SMILES strings. Its deposited records used four-bit inference, different seeds and a 280-token ceiling. They lack a terminal token or stop reason. Those observations motivated a controlled comparison.³
+The result concerns output eligibility in this setup. It does not show that the model cannot understand chemistry or that a whole notation system fails.
 
-## Experimental methodology
+## Why change the spelling of a molecule?
 
-We verified four strings for atorvastatin free acid against its chemical identity, including stereochemistry and full InChIKey.⁴ Each string entered the same prompt as Compound_X at 1.0 µM. We used three bundled A549 control profiles, the Tahoe chemical decoder and seeds 101, 202 and 303. This gave 36 primary predictions and one identical-input, identical-seed replay. The model ran in native BF16 on a single NVIDIA L4.¹˒²˒⁵
+SMILES encodes a chemical structure as text. It can start at different atoms, traverse the graph in different orders or express aromatic bonds differently while describing the same compound. RDKit verified that the four strings shared the same full InChIKey, chemical form and specified stereochemistry. [1]
 
-For each alternative and profile, we compared three matched-seed distances with the three pairwise distances between canonical seeds. The metric was root mean squared difference across 19,720 genes after subtracting the shared mean-shift baseline. We required all six distances, a usable denominator and a successful replay. Each call had a 12,200-token ceiling. We retained every raw output and excluded truncated or invalid calls from the expression comparison.
+A was the canonical aromatic representation from the recorded software version. B used one equivalent Kekulé representation, keeping A's atom traversal but writing bonds explicitly. C and D used two alternative aromatic traversals. The drug-name field, concentration, prompt template and cell profile were held constant within each matched comparison.
 
-## Results
+This separates a text-input question from a biological one. Atorvastatin supplied a concrete molecular structure; the study did not test its efficacy, target engagement or effects in people.
 
-Twenty-two of 36 primary predictions passed. The two reordered aromatic strings passed in seven and eight of nine calls, respectively. Five Kekulé calls reached the token ceiling. Eight contained a gene assigned both directions. These categories overlap. The replay reproduced all 1,745 generated tokens and the stored expression vectors exactly.⁶
+## The checking policy is part of the result
 
-For traversal 1 in profile 0, the median matched-seed distance was 0.01437 compared with 0.01145 between canonical seeds. For traversal 2 in profile 1, the corresponding values were 0.01727 and 0.01661. Both ratios fell below the exploratory engineering flag of two. Retaining only the first same-direction occurrence of a gene raised the ratios to 1.37 and 1.16. Across the 22 eligible calls, HMGCR, LDLR, PCSK9, HMGCS1 and SREBF2 all had zero residual beyond baseline.⁶
+CellGemma generates a ranked list of signed genes. A separate decoder reconstructs expression values. The study's strict rules required normal termination, valid signed genes in the decoder vocabulary, no contradictory directions and finite numerical reconstruction. Every failed attempt remained in the denominator. [2,3]
 
-## Scientific interpretation
+![Eligible outputs for the four representations under two specified checking policies](../figures/publication/01_qc_yield.svg)
 
-The strongest evidence concerns output usability. Every Kekulé call failed under the same rules applied to all four strings. The size of a Kekulé expression effect remains unknown. The two evaluable traversal comparisons were on the scale of ordinary sampling variation. Their results cannot establish robustness for the unevaluable cases.
+**Output eligibility across nine attempts per representation.** The post-hoc sensitivity filters out-of-vocabulary gene tokens while retaining the other study checks. It is not a full official QC policy.
 
-## Implications for pharmaceutical AI
+The official notebook discards genes outside the decoder vocabulary. Applying that parsing step while retaining the study's remaining checks admitted one additional B output, after removing `+CIMAP1B` and `+CIST1`. Its inclusion changes the literal “none passed” result to “one passed.” The broader observed difference remains, but the checking policy must travel with the number. [3]
 
-A screening workflow can record input normalization, count attempted and eligible predictions, retain stop reasons and repeat a canonical reference across seeds. Canonicalization collapsed the four strings to one tokenized prompt per profile here. It removes this source of input variation. Biological accuracy still requires comparison with measured responses.
+B is one particular equivalent string. Nine attempts with that string cannot establish that all Kekulé encodings perform poorly.
 
-## Limitations
+## Only two expression contrasts were complete
 
-This post-pilot study tested one compound, three computational cell inputs and one model configuration. The separate panobinostat pilot remained truncated even at 12,200 tokens. A549 is a lung cancer line. The cholesterol panel provides pathway context, and its values cannot establish liver pharmacology or protein activity.⁷ The cells and seeds are computational controls, and the thousands of genes do not supply independent biological replicates.
+Eligibility and expression consistency are different endpoints. To assess consistency, the study compared an alternative string with A at matching seeds, then divided the median expression distance by the median distance between A outputs generated with different seeds.
 
-## Conclusion
+That calculation required three matched pairs and all three canonical seed pairs within a source profile. Only two of nine planned contrasts had complete data. Their ratios were **1.255 and 1.040**. The representation differences were therefore of the same order as the observed sampling variation in those two cases.
 
-For atorvastatin in these A549 inputs, the choice of SMILES affected the yield of usable predictions. Evidence for an additional effect on decoded expression was limited. Reporting both outcomes makes a virtual screen easier to interpret.
+The remaining seven contrasts are unresolved. They cannot be treated as zero differences or evidence of invariance. The vocabulary-filtering sensitivity does not make any additional full contrast available.
 
-## References
+The exact replay reproduced all 1,745 generated tokens and stored expression arrays. This supports repeatability of one same-input, same-seed call in the recorded environment, while leaving ordinary sampling variation visible.
 
-1. Google DeepMind. [CellGemma model card](https://gemma.ai/models/cellgemma/model-card/).
-2. Google. [CellGemma inference and expression reconstruction](https://gemma.ai/models/cellgemma/inference/).
-3. Pham TN. [Community CellGemma experiments 7 and 8, audited revision](https://github.com/tinhnhatpham/cellgemma-8gb-immunotherapy/tree/ac4b60606280315c5996c4a641777cf1b75c8c52).
-4. National Center for Biotechnology Information. [PubChem compound summary for atorvastatin, CID 60823](https://pubchem.ncbi.nlm.nih.gov/compound/60823).
-5. Tahoe Therapeutics. [Tahoe-100M dataset](https://huggingface.co/datasets/tahoebio/Tahoe-100M).
-6. CellGemma SMILES study. Atorvastatin v3 computational results, 8 December 2026. [Quality-control table](../analysis/coverage.csv) · [Paired contrasts](../analysis/ratios.csv).
-7. Reactome. [Regulation of cholesterol biosynthesis by SREBP](https://reactome.org/content/detail/R-HSA-1655829).
+## Coverage has a time cost
+
+The 36 primary calls took 200.77 minutes of generation time. Outputs excluded by strict QC accounted for 160.98 minutes—**80.2% of the total**. The replay, downloads, setup and analysis are outside that denominator.
+
+This is not a universal efficiency estimate. It shows why an evaluation should retain failed attempts and their timings. A set of plausible successful outputs does not describe the coverage or compute demand of the whole workflow.
+
+## A shared baseline is not a drug-specific finding
+
+CellGemma's gene list represents residual changes relative to a baseline that already incorporates the assay's mean shift. The reconstructed total change combines that baseline with the residual. These are differences on a normalized log1p expression scale, not log2 fold changes. [2,3]
+
+All five predefined cholesterol-panel genes had zero residual across the 22 strictly eligible outputs and the 23 outputs admitted by vocabulary filtering. HMGCR's approximately +0.00489 total change came entirely from the baseline. This is a statement about the decoded predictions. It does not measure enzyme inhibition or the biological response to atorvastatin.
+
+The experiment used A549 lung cancer profiles and no matched treated-cell measurements. It therefore supplies no evidence of hepatic, obesity-related or clinical predictive accuracy.
+
+## What this experiment supports
+
+Canonicalization made the four representations produce the same normalized tokenized prompt **within each cell profile**. The three profile-specific prompts remained distinct. That verifies input identity, not output accuracy; canonical A still failed strict eligibility twice.
+
+The practical finding is narrower and useful: report the number of attempted and eligible calls together with expression comparisons, preserve the checking rules, and distinguish consistency from biological validation.
+
+This was a post-pilot exploratory study with one compound, one dose and four fixed strings. A broader test requires more compounds, more equivalent encodings and measured responses in the intended cell system.
+
+All attempts, protocols, prompts, token records, numerical arrays and reanalysis code are available in the [public repository](https://github.com/micababu/cellgemma-atorvastatin-smiles). The [full report](../RESULTS.md) separates strict results, post-hoc sensitivities and the limits of interpretation.
+
+## Sources
+
+1. RDKit. [SMILES and molecular file functions](https://www.rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html); PubChem. [Atorvastatin, CID 60823](https://pubchem.ncbi.nlm.nih.gov/compound/60823).
+2. Google. [CellGemma inference guide](https://gemma.ai/models/cellgemma/inference/).
+3. Google. [Pinned official inference notebook](https://github.com/google-gemma/docs/blob/13cc94d8f2be8935226d4e050dcba35b06b41374/docs/notebooks/cellgemma-inference.ipynb).
+4. Babula M, MOSAIC. [Study data and methods](https://github.com/micababu/cellgemma-atorvastatin-smiles).
