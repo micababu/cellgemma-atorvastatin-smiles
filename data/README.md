@@ -1,6 +1,16 @@
-# Study data
+# Experiment data
 
-The primary dataset contains **all 36 planned atorvastatin calls and one exact replay**. The original strict rules admit 22 primary outputs. A post-hoc sensitivity that discards only out-of-vocabulary gene tokens while retaining the other study checks admits 23. The replay is a technical control and is excluded from all primary denominators.
+The primary dataset contains **all 36 planned atorvastatin calls and one exact replay**. The original strict rules admit 22 primary outputs. A post-hoc sensitivity that discards only out-of-vocabulary gene tokens while retaining the other experiment checks admits 23. The replay is a technical control and is excluded from all primary denominators.
+
+## Evidence for the three lessons
+
+| Lesson | Evidence to inspect |
+|---|---|
+| Molecular input preparation | Exact strings and identity checks in the raw chemistry manifest; strict yields of 7/0/7/8 in the QC tables; `normalization` in [publication_facts.json](../atorvastatin/analysis/publication_facts.json) records identical normalized prompts within each profile and confirms that no new normalized inference was run |
+| Computational efficiency | Primary run timings and strict eligibility in [publication_run_qc.csv](../atorvastatin/analysis/publication_run_qc.csv); aggregate allocations in [publication_runtime.csv](../atorvastatin/analysis/publication_runtime.csv) |
+| Baseline and residual interpretation | Total-change and residual arrays in the checkpoint; per-run and summary gene-panel tables below; all 22 strictly eligible HMGCR residuals are zero |
+
+The report's **9.13 generation minutes per usable output** is computed as `200.7676069945 / 22`: generation time across all 36 primary attempts divided by the 22 outputs passing strict QC. It includes time spent on excluded attempts. It is not the average duration of a successful generation or an end-to-end project runtime. The [methods](../methods/README.md#computational-efficiency) define both denominators.
 
 ## Raw records
 
@@ -40,7 +50,7 @@ Omitted genes receive zero residual in the official reconstruction. They may sti
 | [summary.json](../atorvastatin/analysis/summary.json) | Acquisition, replay, time, memory and raw-archive checksum |
 | [Saved-record analysis](../atorvastatin/reproduce/analyze_publication.py) | Independent saved-record calculations, including the post-hoc vocabulary-filtering sensitivity |
 
-The independent saved-record analysis also provides the following derived study tables:
+The independent saved-record analysis also provides the following derived experiment tables:
 
 | File | Meaning |
 |---|---|
@@ -86,4 +96,4 @@ with zipfile.ZipFile("atorvastatin/Atorvastatin_v3_37.zip") as archive:
 
 This canonical call generated 1,745 tokens. HMGCR has approximately +0.00489 total change and zero residual: its apparent increase is fully accounted for by the baseline. This is an interpretation of the model output, not measured drug activity.
 
-See [methods and reproduction commands](../methods/README.md), the [illustrated study PDF](../atorvastatin/CellGemma_Study.pdf), the [HTML report](../atorvastatin/RESULTS.html) and the [report text](../atorvastatin/RESULTS.md).
+See [methods and reproduction commands](../methods/README.md), the [illustrated experiment PDF](../atorvastatin/CellGemma_Experiment.pdf), the [HTML report](../atorvastatin/RESULTS.html) and the [report text](../atorvastatin/RESULTS.md).

@@ -1,7 +1,7 @@
-"""Build the chemical/design illustrations and detailed study plots.
+"""Build the chemical/design illustrations and detailed experiment plots.
 
 The two hand-laid-out SVG illustrations are the editable vector masters.
-Their molecular strings are checked against the recorded study facts before
+Their molecular strings are checked against the recorded experiment facts before
 export. Quantitative charts are rebuilt directly from the deposited strict-QC
 tables. No model weights, new inference or GPU are required.
 """
@@ -50,7 +50,7 @@ def illustration_masters(target, facts):
         if representation["smiles"] not in text:
             raise ValueError("The identity illustration differs from the recorded molecular input.")
     if facts["chemistry"]["identity"]["inchikey"] not in text or "41 heavy atoms" not in text:
-        raise ValueError("The molecular identity illustration is inconsistent with study facts.")
+        raise ValueError("The molecular identity illustration is inconsistent with experiment facts.")
     assert facts["run_counts"]["primary_saved"] == 36
     assert facts["run_counts"]["technical_replays"] == 1
     assert facts["design"]["genes"] == 19720
@@ -168,7 +168,7 @@ def main():
         distances(args.output)
         residual_matrix(args.output)
         marker_panel(args.output, facts)
-    print(f"Five study figures written to {args.output}")
+    print(f"Five experiment figures written to {args.output}")
 
 
 if __name__ == "__main__":

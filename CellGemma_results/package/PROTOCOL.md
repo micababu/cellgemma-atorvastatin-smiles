@@ -1,7 +1,7 @@
 # Does the same molecule produce the same CellGemma prediction?
 
 **Prespecified computational audit, version 1.0**  
-Michał Babula, MOSAIC. Prepared 7 December 2026. Status: protocol and CPU verification completed; model inference pending.
+Michał Babula. Prepared 7 December 2026. Status: protocol and CPU verification completed; model inference pending.
 
 ## 1. Objective
 

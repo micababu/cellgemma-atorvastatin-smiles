@@ -1,0 +1,23 @@
+{
+  "source": "atorvastatin/analysis/publication_facts.json",
+  "source_sha256": "f0953ca8f1e51a5720b1fada4c07cf89dfc24cc4edd707ba054e0b6612efe8a1",
+  "metrics": {
+    "primary_attempts": 36,
+    "strict_passes": 22,
+    "strict_exclusions": 14,
+    "primary_generation_minutes": 200.7676069945,
+    "passing_generation_minutes": 39.783501450016665,
+    "excluded_generation_minutes": 160.98410554448336,
+    "strict_pass_percent": 61.111111111111114,
+    "excluded_generation_percent": 80.18430261456147,
+    "all_attempt_generation_minutes_per_strict_pass": 9.125800317931818,
+    "HMGCR_median_total_change": 0.00488564046099782,
+    "HMGCR_residual": 0.0,
+    "HMGCR_strict_output_count": 22
+  },
+  "interpretation": {
+    "usable": "Output passing this experiment's strict QC, not validated biological accuracy.",
+    "time": "Recorded primary generation time only; technical replay excluded.",
+    "HMGCR": "Median total change; every eligible output has zero residual."
+  }
+}

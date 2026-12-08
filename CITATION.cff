@@ -1,22 +1,23 @@
 cff-version: 1.2.0
-message: "If you use the study data, analysis or code, please cite this repository."
+message: "If you use the experiment data, analysis or code, please cite this repository."
 type: dataset
-title: "SMILES representation and output eligibility in CellGemma: an exploratory atorvastatin study"
+title: "Same molecule, different SMILES: a CellGemma experiment"
 authors:
   - family-names: "Babula"
     given-names: "Michał"
-    affiliation: "MOSAIC"
 date-released: 2026-12-08
 url: "https://github.com/micababu/cellgemma-atorvastatin-smiles"
 repository-code: "https://github.com/micababu/cellgemma-atorvastatin-smiles"
 abstract: >-
-  Independent exploratory computational study of four chemically equivalent,
+  Independent exploratory computational experiment of four chemically equivalent,
   name-blinded atorvastatin SMILES strings in CellGemma, using three A549
   source profiles, three sampling seeds and the Tahoe expression decoder.
   The repository contains all 36 primary inference records, one exact replay,
   original protocols, strict quality-control results, post-hoc vocabulary-filtering
-  sensitivity, reproducible analyses and scientific reports. No matched
-  experimental treatment data are included.
+  sensitivity, reproducible analyses and an illustrated experiment report.
+  Three practical lessons concern molecular input preparation, generation
+  time per usable output, and baseline-versus-residual interpretation.
+  No matched experimental treatment data are included.
 keywords:
   - CellGemma
   - SMILES

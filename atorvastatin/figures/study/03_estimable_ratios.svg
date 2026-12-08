@@ -42,7 +42,7 @@ L 343.413 177.302952
 L 343.413 226.429848 
 L 178.227 226.429848 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 352.107 177.302952 
@@ -50,7 +50,7 @@ L 517.293 177.302952
 L 517.293 226.429848 
 L 352.107 226.429848 
 z
-" clip-path="url(#p7901345b74)" style="fill: #eef3ef; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #eef3ef; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 525.987 177.302952 
@@ -58,7 +58,7 @@ L 691.173 177.302952
 L 691.173 226.429848 
 L 525.987 226.429848 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 178.227 231.288552 
@@ -66,7 +66,7 @@ L 343.413 231.288552
 L 343.413 280.415448 
 L 178.227 280.415448 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 352.107 231.288552 
@@ -74,7 +74,7 @@ L 517.293 231.288552
 L 517.293 280.415448 
 L 352.107 280.415448 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 525.987 231.288552 
@@ -82,7 +82,7 @@ L 691.173 231.288552
 L 691.173 280.415448 
 L 525.987 280.415448 
 z
-" clip-path="url(#p7901345b74)" style="fill: #eef3ef; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #eef3ef; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 178.227 285.274152 
@@ -90,7 +90,7 @@ L 343.413 285.274152
 L 343.413 334.401048 
 L 178.227 334.401048 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 352.107 285.274152 
@@ -98,7 +98,7 @@ L 517.293 285.274152
 L 517.293 334.401048 
 L 352.107 334.401048 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 525.987 285.274152 
@@ -106,7 +106,7 @@ L 691.173 285.274152
 L 691.173 334.401048 
 L 525.987 334.401048 
 z
-" clip-path="url(#p7901345b74)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pc300643281)" style="fill: #f3f5f3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -182,7 +182,7 @@ L 714.42 444.636
 " style="fill: none; stroke: #c8d6cf; stroke-width: 0.8; stroke-linecap: square"/>
   </g>
   <g id="text_16">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="31.369287" transform="rotate(-0 41.58 31.369287)">CELLGEMMA / ATORVASTATIN     FIGURE 05</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="31.369287" transform="rotate(-0 41.58 31.369287)">CELLGEMMA / ATORVASTATIN     FIGURE 08</text>
   </g>
   <g id="text_17">
    <text style="font-weight: 700; font-size: 25px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="72.377763" transform="rotate(-0 41.58 72.377763)">Two expression comparisons could be estimated</text>
@@ -191,7 +191,7 @@ L 714.42 444.636
    <text style="font-size: 12.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e625a" x="41.58" y="98.114825" transform="rotate(-0 41.58 98.114825)">Complete three-seed data were required for each source-profile × alternative-SMILES contrast.</text>
   </g>
   <g id="text_19">
-   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="471.534669" transform="rotate(-0 41.58 471.534669)">Michał Babula / MOSAIC</text>
+   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="471.534669" transform="rotate(-0 41.58 471.534669)">Michał Babula</text>
   </g>
   <g id="text_20">
    <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="714.42" y="471.524513" transform="rotate(-0 714.42 471.524513)">Atorvastatin 1 µM · A549 · native BF16</text>
@@ -200,15 +200,15 @@ L 714.42 444.636
    <text style="font-weight: 700; font-size: 29px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="381.5424" transform="rotate(-0 41.58 381.5424)">2 / 9</text>
   </g>
   <g id="text_22">
-   <text style="font-size: 11.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; fill: #4e625a" transform="translate(185.22 370.715564)">Representation-to-sampling ratio = cross-SMILES median residual RMSE</text>
-   <text style="font-size: 11.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; fill: #4e625a" transform="translate(185.22 384.42068)">÷ within-reference median residual RMSE across different seeds.</text>
+   <text style="font-size: 11.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; fill: #4e625a" transform="translate(185.22 370.715564)">Representation-to-sampling ratio = cross-SMILES median residual RMSD</text>
+   <text style="font-size: 11.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; fill: #4e625a" transform="translate(185.22 384.42068)">÷ within-reference median residual RMSD across different seeds.</text>
   </g>
   <g id="text_23">
    <text style="font-size: 10.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e625a" x="41.58" y="424.2672" transform="rotate(-0 41.58 424.2672)">Both estimable ratios were below the prespecified 2× exploratory flag. Seven missing contrasts prevent a general invariance claim.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p7901345b74">
+  <clipPath id="pc300643281">
    <rect x="173.88" y="174.8736" width="521.64" height="161.9568"/>
   </clipPath>
  </defs>

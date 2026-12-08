@@ -1,176 +1,208 @@
-# SMILES representation and output eligibility in CellGemma
+# Same molecule, different SMILES
 
-## An exploratory atorvastatin study
+## A CellGemma experiment
 
-**Michał Babula · MOSAIC**  
-Independent exploratory computational study · 8 December 2026
+**Michał Babula**  
+An exploratory computational experiment · 8 December 2026
 
-[Study PDF](CellGemma_Study.pdf) · [Data and methods](../methods/README.md)
+[Experiment PDF](CellGemma_Experiment.pdf) · [Data and code](../README.md) · [Full methods](../methods/README.md)
 
-## Abstract
+## Three things I learned
 
-Four chemically equivalent SMILES strings for atorvastatin free acid were submitted to CellGemma under the constant name `Compound_X`, at 1 µM, using three bundled A549 control profiles and three sampling seeds. All 36 planned calls and one technical replay were acquired. Under the study's original strict quality checks, eligible outputs numbered **7/9, 0/9, 7/9 and 8/9** for canonical aromatic SMILES, one equivalent Kekulé string and two alternative aromatic traversals, respectively. A post-hoc sensitivity that discarded out-of-vocabulary gene tokens while retaining the other checks changed these counts to **7/9, 1/9, 7/9 and 8/9**.
+I used atorvastatin to explore a practical question: **when four valid text representations describe the same molecule, how consistently does CellGemma produce outputs I can analyse?**
 
-Only two of nine planned expression contrasts had complete data. Their residual-expression distances were 1.255 and 1.040 times the corresponding canonical sampling distances; seven contrasts remained unresolved. Excluded calls accounted for 80.2% of primary generation time under strict QC. The clearest finding is representation-dependent output eligibility in this recorded setup. The study does not establish a general failure of Kekulé notation, the model's internal chemical reasoning or the biological accuracy of its predictions.
+SMILES is a way of writing a molecular structure as text. Different valid strings can describe exactly the same molecule. I checked four such strings with RDKit, held the drug-name field at `Compound_X`, and made **36 prediction attempts** across three A549 cell profiles and three sampling seeds.
 
-## 1. Question and experimental scope
+### 1. Molecular input preparation matters
 
-SMILES represents a molecular structure as text. Equivalent strings can differ in atom traversal or aromatic-bond notation. A model that accepts SMILES may therefore respond differently to text describing the same molecular graph. CellGemma accepts perturbation metadata and a source-cell gene sentence, then generates a ranked list of signed genes for numerical reconstruction. This study tests the complete inference-and-reconstruction workflow. [1–3]
+The four representations produced **7/9, 0/9, 7/9 and 8/9** outputs that passed my strict quality checks. RDKit canonicalization converted all four into the same molecular input, removing one source of variation before inference.
 
-Two outcomes must be kept separate. **Eligibility** asks whether an attempted call yields an output that satisfies declared analysis rules. **Expression consistency** asks how far eligible predictions move when the string changes, relative to repeated sampling of the same input. A failed call is not a predicted absence of drug response.
+### 2. Computational efficiency deserves its own metric
 
-This was a post-pilot single-compound study. A separate panobinostat pilot reached its original 8,192-token ceiling; a diagnostic run reproduced the prefix and reached 12,200 tokens without a normal end. The [atorvastatin protocol](PROTOCOL.md) specified the 36-call schedule and higher ceiling before the primary acquisition. The pilot records are preserved separately and do not enter these denominators.
+**61.1% of outputs passed strict QC, but 80.2% of generation time belonged to outputs that were excluded.** Including every attempt, the experiment used **9.13 generation minutes per usable output**.
 
-## 2. Chemical identity and paired design
+### 3. Understanding the model helps interpret its predictions
 
-The molecule was **neutral atorvastatin free acid**, PubChem CID 60823, not its calcium salt. RDKit verified agreement in graph, formula, charge, fragments, stereochemistry and full InChIKey `XUKUURHRXDUEBC-KAYWLYCHSA-N`. All strings encoded a single connected graph with 41 non-hydrogen atoms, 44 bonds between those atoms and the same two specified stereocentres. The exact strings and verification records are available in the raw archive and [input verification table](input_verification.csv). [4,5]
+CellGemma combines an expression baseline with an additional predicted component. Looking at both separately made it clearer what the output contained. For HMGCR, the small positive total change came entirely from the baseline.
 
-![Atorvastatin molecular structure and the four complete equivalent SMILES strings](figures/figure_1_identity.svg)
+> In this report, **usable** means passing this experiment's strict quality checks. It does not mean that a prediction has been validated biologically.
 
-**Figure 1. Four ways to write the same atorvastatin free-acid molecule.** The molecular drawing, formula, full InChIKey and all four exact strings are shown together. A uses canonical aromatic notation; B keeps A's traversal while writing explicit aromatic-ring bonds; C and D use alternative aromatic atom traversals. The checked molecular graph and absolute stereochemistry are identical.
+This was an exploratory experiment with one molecule and three supplied A549 lung cancer cell profiles. I did not compare the predictions with measured atorvastatin responses. The lessons concern the recorded computational workflow.
 
-A changed `@` or `@@` symbol in a reordered SMILES does not by itself mean that the molecule's absolute stereochemistry changed: the written chirality is relative to the order in which neighboring atoms are listed. Identity was checked from the parsed structures. [5]
+## One molecule, four valid inputs
 
-| Code | Representation | Planned primary calls |
-|---|---|---:|
-| A | Canonical aromatic SMILES from the recorded RDKit version | 9 |
-| B | One equivalent Kekulé string, retaining A's atom traversal | 9 |
-| C | Alternative aromatic atom traversal 1 | 9 |
-| D | Alternative aromatic atom traversal 2 | 9 |
+All four strings encoded **neutral atorvastatin free acid**, including the same stereochemistry. RDKit checked the parsed molecular structures, charge, fragments and full InChIKey. The exact strings are shown below and preserved in the [input verification table](input_verification.csv). [4,5]
 
-Every prompt used `Compound_X`, 1.0 µM and the same template. Only the molecular string changed within a matched comparison. This removes variation in the explicit drug name; it does not prevent the model from recognizing a structure.
+![Atorvastatin molecular structure and the four exact chemically equivalent SMILES strings](figures/figure_1_identity.svg)
 
-The four strings were crossed with three supplied A549 profiles and seeds 101, 202 and 303: **4 × 3 × 3 = 36 primary calls**. The source profiles came directly from the model's bundled Tahoe controls. A549 is a lung cancer cell line; these inputs do not provide a liver model or an obesity experiment. The three profiles are starting computational states, not independent treated biological replicates. The Tahoe chemical-perturbation decoder was used throughout. [6]
+**Figure 1. The chemistry stayed constant.** A is canonical aromatic SMILES. B uses explicit Kekulé bonds while retaining A's atom traversal. C and D use two other aromatic traversals. All four passed the recorded molecular-identity checks. A change from `@` to `@@` in a reordered string does not necessarily change absolute stereochemistry; identity was checked from the parsed structures.
 
-A separate replay repeated A, profile 0, seed 101 with identical input. Different-seed A calls measured sampling variation within each profile. Alternative strings were compared with A at matching seeds and profiles. Model, tokenizer and decoder were pinned to revision `6212145e0131d3744171739ea5232afc6aaa7c76`.
+| What I varied | What I held fixed |
+|---|---|
+| Four exact SMILES strings: A, B, C and D | Atorvastatin free acid, 1.0 µM, drug name `Compound_X` |
+| Three supplied A549 starting profiles | Tahoe chemical-perturbation decoder and prompt template |
+| Three sampling seeds: 101, 202, 303 | Native BF16 inference on an NVIDIA L4 |
 
-Inference used native BF16 on an NVIDIA L4, temperature 0.7, top-k 64, top-p 0.95 and a maximum of 12,200 new tokens. Reconstruction used float32 on CPU. Exact environment versions, cell identifiers, prompts and hashes are documented in [methods](../methods/README.md) and the [executed notebook](Atorvastatin_v3.saved.ipynb).
+**4 strings × 3 profiles × 3 seeds = 36 primary calls.** One additional same-input, same-seed replay was recorded separately. Within each matched comparison, only the molecular string changed. The profiles are computational starting states; they are not independent treated biological replicates.
 
-![Matched-seed representation comparisons and different-seed canonical controls](figures/figure_2_design.svg)
+## 1. Molecular input preparation matters
 
-**Figure 2. Separate representation differences from ordinary generation variability.** The comparison fixes the source profile and pairs each alternative with the canonical string at the same seed. Different-seed canonical pairs provide the sampling reference. The exact replay is a separate technical check, excluded from the 36 primary calls.
+Equivalent chemistry did not guarantee equally usable output. The canonical aromatic string passed strict QC in **7 of 9 attempts**. The two other aromatic traversals passed **7/9 and 8/9**. The one tested Kekulé string passed **0/9**.
 
-## 3. Reconstruction and quality checks
+![Outputs passing strict quality checks and the post-hoc vocabulary-filtering check](figures/study/01_qc_yield.svg)
 
-CellGemma's signed gene list describes residual changes relative to an assay-wide mean-shift baseline. Let `x` denote source expression and `m` the Tahoe mean shift. The baseline is `b = max(0, x + m)`, coordinate by coordinate. The decoder reconstructs residual `r`, giving predicted expression `y = b + r`. [2,3]
+**Figure 2. Output quality depended on the submitted string and the declared checks.** Each row contains nine attempts. A post-hoc check discarded gene tokens outside the decoder vocabulary while keeping the other checks; this admitted one additional Kekulé output, changing 0/9 to 1/9. It is not a complete official QC policy.
 
-We report **total change**, `y − x`, and **residual change**, `y − b`, across 19,720 genes. Values are differences on a natural-log1p normalized-expression scale, not log2 fold changes. Genes omitted from the signed lists retain zero residual. They can still show nonzero total change through the baseline. Rank and list lengths enter the decoder, so a shortened generation can alter reconstructed magnitudes. [2,3]
+My strict checks required the generation to finish normally, use valid signed gene tokens in the decoder vocabulary, avoid assigning both signs to the same gene, and yield finite reconstructed values. All attempts remained in the record.
 
-The study's **strict eligibility** required a recorded terminal token, valid signed gene tokens in the decoder vocabulary, no gene assigned both directions and finite numerical reconstruction. Capped outputs were excluded from primary reconstruction. Every failed attempt remained in the archive and acquisition count.
+For B, **5/9 calls reached the 12,200-token cap** and **8/9 assigned both signs to at least one gene**. These categories overlap. This finding applies to the specific Kekulé string tested here.
 
-The official notebook filters signed tokens against the decoder vocabulary. We therefore also performed a **post-hoc vocabulary-filtering sensitivity**: discard out-of-vocabulary gene tokens but retain the study's completion, malformed-token, contradictory-direction and numerical checks. This follows one component of the official parser; it is not a full official QC policy or a replacement for the strict analysis. [3]
+### What I would do next time
 
-## 4. Representation-dependent output eligibility
+Keep the submitted string, verify its chemical identity, and record a canonical representation and the RDKit version before running the model. In this experiment, canonicalization made all four strings produce **identical tokenized prompts within each cell profile**.
 
-| Representation | Original strict eligibility | Post-hoc vocabulary filtering |
-|---|---:|---:|
-| A · Canonical aromatic | 7/9 | 7/9 |
-| B · One Kekulé string | 0/9 | 1/9 |
-| C · Aromatic traversal 1 | 7/9 | 7/9 |
-| D · Aromatic traversal 2 | 8/9 | 8/9 |
-| **Total** | **22/36** | **23/36** |
+> This verifies input consistency. No new normalized-inference run was performed to measure improved reliability or saved time. The canonical input itself passed 7/9 attempts.
 
-![Eligible outputs under strict QC and the vocabulary-filtering sensitivity](figures/study/01_qc_yield.svg)
+## 2. Computational efficiency deserves its own metric
 
-**Figure 3. Output eligibility depends on the submitted string and the declared checks.** Each representation has nine attempts. The sensitivity retains completion, direction and numerical checks while filtering out-of-vocabulary gene tokens.
+Counting successful outputs told only part of the story. **22 of 36 predictions passed strict QC: 61.1%.** The 14 excluded outputs accounted for **161.0 of 200.8 minutes of recorded generation time: 80.2%**.
 
-The additional eligible output was **B, profile 1, seed 101**. It terminated normally and contained the out-of-vocabulary tokens `+CIMAP1B` and `+CIST1`. Filtering those two entries admitted that output. It did not supply the other two seeds required for a complete B expression contrast.
+![Output yield and allocation of generation time, with all-attempt generation minutes per usable output](figures/lessons/compute_efficiency.svg)
 
-Seven primary calls reached the token ceiling: one A, five B and one D. Contradictory gene directions occurred in two A, eight B, two C and one D outputs. These failure categories overlap. Their counts cannot be added to estimate the number excluded.
+**Figure 3. Output yield and time efficiency describe different things.** Green marks passing outputs; amber marks excluded outputs. The two bars use different denominators: 36 primary attempts and 200.8 generation minutes. Every primary attempt contributes to the time-per-usable-output metric.
 
-![Run-level quality checks for the 36 primary calls](figures/study/02_run_qc_matrix.svg)
+### A metric I would keep in the workflow
 
-**Figure 4. All planned primary calls are retained in the analysis record.** The matrix shows representation, source profile and seed. Missing expression comparisons arise from ineligible outputs, not unperformed calls.
+**Generation minutes per usable output = generation time across all primary attempts ÷ outputs passing strict QC.** Here, **200.77 ÷ 22 = 9.13 minutes**.
 
-The observed B result concerns **one exact equivalent Kekulé string**, with one traversal, one compound and this prompt. It does not estimate a failure rate for all Kekulé encodings. Nor does an eligibility difference identify whether the model relies on memorized strings, learned structural features or another internal mechanism.
+This is different from the mean duration of a passing call alone, which was **1.81 minutes**. Ignoring excluded attempts would miss most of the time used in this experiment.
 
-## 5. Expression consistency: two complete contrasts
+For larger screening projects, I would report completion rate, QC yield and computation per usable prediction together. If costs matter, I would also measure the full session separately.
 
-The primary distance was root mean squared difference (RMSD) across residual coordinates. For each profile and alternative representation, the numerator was the median of three same-seed distances from A. The denominator was the median of the three between-seed distances among the A outputs.
+> These are recorded model-generation timers. They exclude loading, downloads, reconstruction, analysis and the separate replay. They are not billed GPU-session time or a measured estimate of savings from canonicalization.
 
-A ratio required all three matched pairs, all three reference pairs, a passing replay and a denominator above `1e-8`. A ratio greater than 2 was a prespecified exploratory engineering flag, not a significance threshold. For two runs sharing a source profile, subtracting their common baseline does not change RMSD; using residuals helps interpret which part of the predicted response is additional to that baseline.
+## 3. Understanding the model helps interpret its predictions
 
-| Complete contrast | Canonical sampling median RMSD | Representation median RMSD | Ratio |
+CellGemma predicts an additional gene-expression component relative to a shared assay mean-shift baseline. Its decoder combines that component with the baseline to reconstruct a response. Looking at both makes the prediction easier to interpret. [1–3]
+
+![HMGCR total predicted change separated into baseline contribution and additional residual](figures/lessons/baseline_components.svg)
+
+**Figure 4. HMGCR provides a concrete example.** In all 22 outputs passing strict QC, its residual contribution was zero. Its total predicted change of approximately +0.00489 came from the baseline. Values are differences on a natural-log1p normalized-expression scale, not log2 fold changes.
+
+![Total predicted change and residual contribution in the cholesterol and stress gene panel](figures/marker_panel.svg)
+
+**Figure 5. The same distinction across the predefined gene panel.** Diamonds show median total change; green segments show the observed residual range. Counts give the number of the 22 eligible outputs with a nonzero residual. The five cholesterol-panel genes had zero residual throughout; ATF4 and HSPA5 had nonzero residuals in 7/22 and 5/22 outputs.
+
+**What I would inspect next time:** total predicted change and the additional residual before interpreting a gene-level result. A zero residual describes the decoded prediction; it does not demonstrate that atorvastatin has no biological effect.
+
+## What I take forward
+
+The experiment gave me three practical habits to carry into the next workflow:
+
+1. **Prepare and record molecular inputs.** Check chemical identity, preserve the original string and store the normalized version with its software version.
+2. **Count every attempt.** Keep generation status, QC outcome and generation time alongside each prediction. Measure computation per output that passes the declared checks.
+3. **Inspect the prediction's components.** Read the baseline contribution and model residual separately, then use measured responses when assessing biological accuracy.
+
+### What this experiment can tell me
+
+The clearest observation is that these four equivalent inputs produced different QC yields in the recorded setup. Only **two of nine planned expression comparisons** had the complete data required by the protocol. Their differences were of the same order as ordinary sampling variation; seven comparisons remained unresolved.
+
+The scope is **one molecule, one concentration, four fixed strings, three A549 profiles and one generation environment**. The findings cannot establish performance for all Kekulé strings or other compounds. Training exposure to atorvastatin is unresolved. Using `Compound_X` kept the name field constant; it did not make the molecule unknown to the model.
+
+There was no validation against measured treated-cell responses. These results therefore do not establish biological accuracy or clinical benefit. More compounds, more equivalent encodings and matched biological measurements would answer different, broader questions.
+
+> What I particularly appreciate about openly available models like CellGemma is the opportunity to investigate these questions directly, understand their behaviour and develop better research workflows around them.
+
+### Explore the evidence
+
+The [repository](../README.md) contains every primary attempt, including excluded outputs, exact inputs, timings, stored vectors and CPU-only reanalysis. The following pages retain the detailed design, quality checks and expression figures for readers who want to inspect them.
+
+[Raw data and file guide](../data/README.md) · [Full methods](../methods/README.md) · [Reproduction notebook](reproduce/Reproduce_Study.ipynb) · [Quantitative facts](analysis/publication_facts.json)
+
+## Supporting results: design and quality checks
+
+The matched design separates changes in molecular text from variation introduced by sampling. The same-input replay reproduced all **1,745 generated tokens** and the saved expression vectors in the recorded environment.
+
+![Matched-seed comparisons and the canonical different-seed reference](figures/figure_2_design.svg)
+
+**Figure 6. How the comparisons were organised.** Alternative strings were paired with A using the same profile and seed. Different-seed A calls supplied the sampling reference. The exact replay is excluded from all 36-call primary denominators.
+
+![All 36 primary attempts with their strict quality-control outcomes](figures/study/02_run_qc_matrix.svg)
+
+**Figure 7. Every attempted call remains visible.** T denotes the token cap, C a gene assigned opposite signs, and V an out-of-vocabulary token under strict QC. Failure categories can overlap. Missing expression comparisons arose from excluded outputs, not unperformed calls.
+
+## Supporting results: expression consistency
+
+The comparison asks whether changing the SMILES string moves the residual-expression vector more than changing the sampling seed for the canonical input. A complete contrast needs three matched-seed pairs and all three canonical between-seed pairs within the same profile.
+
+![Complete representation-to-sampling ratios and unavailable contrasts](figures/study/03_estimable_ratios.svg)
+
+**Figure 8. Two of nine contrasts had complete data.** The exact ratios were 1.255 for profile 0/C and 1.040 for profile 1/D. Both were below the prespecified 2× exploratory engineering flag. The flag is not a statistical significance threshold, and the missing contrasts are not evidence of equivalent predictions.
+
+![Individual residual expression distances for canonical and matched-seed pairs](figures/distances.svg)
+
+**Figure 9. The individual distances behind the comparison.** Points show pairs passing strict QC. Horizontal marks appear where all three required distances are available. The profiles share a vertical scale; an empty column means no eligible pair, not zero distance.
+
+Only two contrasts could be estimated under either QC policy. They involve different alternatives in different profiles, so they cannot establish general SMILES invariance.
+
+## Supporting results: all pairwise distances
+
+The matrix view shows both available information and gaps. Each panel compares outputs from the same A549 starting profile, using the same 19,720 gene coordinates.
+
+![Pairwise residual-expression distances with unavailable comparisons in grey](figures/residual_matrix.svg)
+
+**Figure 10. Unavailable comparisons stay visible.** Darker green indicates a larger root mean squared difference between residual vectors. Grey marks unavailable comparisons under strict QC. Pairs share runs and are descriptive; they are not independent biological replicates.
+
+### Reading the two complete contrasts
+
+| Contrast | Canonical sampling median distance | Alternative-to-canonical median distance | Ratio |
 |---|---:|---:|---:|
-| Profile 0 · C versus A | 0.011454 | 0.014375 | **1.255** |
-| Profile 1 · D versus A | 0.016607 | 0.017268 | **1.040** |
+| Profile 0 · C versus A | 0.011454 | 0.014375 | 1.255 |
+| Profile 1 · D versus A | 0.016607 | 0.017268 | 1.040 |
 
-![Two estimable expression ratios and seven unavailable contrasts](figures/study/03_estimable_ratios.svg)
+Distances are RMS differences on the normalized log1p-expression scale. The ratio divides the alternative-to-canonical median distance by the canonical sampling median distance. For a common source profile, subtracting the shared baseline does not change this distance.
 
-**Figure 5. Only two of nine profile-by-alternative contrasts have complete triplets.** Both ratios are below the engineering flag of 2. The remaining seven are unavailable, not zero and not evidence of equivalent predictions.
+The vocabulary-filtering check admits only one additional B output, so no complete B contrast becomes available. A separate reconstruction sensitivity removing same-direction gene repeats gives ratios of approximately 1.37 and 1.16 for the same two contrasts. These do not resolve the seven missing comparisons.
 
-In the two complete contrasts, representation distances were of the same order as the observed canonical sampling distances. Each involves a different alternative in a different profile. Neither establishes consistency of one alternative across all profiles.
+## Supporting results: time and baseline contributions
 
-The vocabulary-filtering sensitivity still leaves only these two contrasts complete. No complete B contrast is available under either policy. Selective output failure therefore limits any conclusion about expression invariance. Removing same-direction gene repeats in a separate reconstruction sensitivity gives ratios of approximately 1.37 and 1.16; these remain below the engineering flag.
+![Generation time by input string, split between passing and excluded outputs](figures/study/04_runtime_allocation.svg)
 
-The exact replay reproduced **all 1,745 generated tokens and stored expression arrays**. This demonstrates reproducibility of one same-input, same-seed call on the recorded setup. It does not remove between-seed variation or establish determinism across other hardware and software.
+**Figure 11. Where generation time went.** B accounted for 114.5 minutes of the 200.8-minute primary total. Under strict QC, excluded outputs across all conditions accounted for 161.0 minutes; the post-hoc vocabulary-filtering policy gave an excluded share of 79.8%.
 
-![Residual expression distances for available canonical and alternative-SMILES pairs in all three A549 profiles](figures/distances.svg)
+![Total-change and residual correlations for two separate comparison groups](figures/study/05_baseline_correlations.svg)
 
-**Figure 6. Individual expression distances behind the ratio estimates.** Each point is one pair passing strict eligibility. Canonical columns compare different seeds; alternative columns compare matched seeds. The three profiles use the same vertical scale. Horizontal marks show the median where all three required distances are available; an empty column means no eligible pair, not zero distance.
+**Figure 12. Agreement depends on which component is compared.** For 11 eligible cross-SMILES matched-seed pairs, median Pearson correlation was 0.67 for total change and 0.41 for residuals. The separate six canonical different-seed pairs gave 0.80 and 0.67. These are post-hoc descriptive agreement summaries, not measures of biological accuracy; pairs reuse runs.
 
-![Pairwise residual-expression distances with unavailable comparisons shown in grey](figures/residual_matrix.svg)
+## Methods, data and sources
 
-**Figure 7. Within-profile distance matrices retain the unavailable comparisons.** Each square compares two primary predictions from the same source profile. Darker green means a larger residual RMS difference. Grey means the comparison is unavailable under strict QC. Pairs share runs and are descriptive, not independent biological replicates.
+### The recorded setup
 
-## 6. Generation time and the cost of excluded outputs
+| Item | Recorded value |
+|---|---|
+| Molecule and dose | Atorvastatin free acid, 1.0 µM; name field `Compound_X` |
+| Source cells and decoder | Three bundled A549 control profiles; Tahoe decoder |
+| Primary schedule | Four strings × three profiles × three seeds = 36 calls |
+| Generation | Native BF16 on NVIDIA L4; temperature 0.7; top-k 64; top-p 0.95 |
+| Output ceiling | 12,200 new tokens; all attempts retained |
+| Reconstruction | Float32 on CPU; 19,720 ordered gene coordinates |
 
-Primary generation took **200.77 minutes**. The 22 strictly eligible calls accounted for 39.78 minutes; the 14 excluded calls accounted for **160.98 minutes, or 80.2%** of that total. The exact replay added 2.64 minutes and is excluded from these primary denominators. These timers cover generation only, excluding downloads, setup and analysis.
+The primary schedule was fixed in the [atorvastatin protocol](PROTOCOL.md) after a separate pilot. The higher token ceiling was chosen before these 36 calls. Vocabulary filtering and the correlation summaries are post hoc.
 
-![Primary generation time allocated to eligible and excluded outputs](figures/study/04_runtime_allocation.svg)
+For source expression `x` and Tahoe mean shift `m`, the baseline is `b = max(0, x + m)`. The decoder supplies residual `r`, giving predicted expression `y = b + r`. Total change is `y − x`; residual change is `y − b`. Genes omitted from the signed lists retain zero residual. The full [methods](../methods/README.md) document QC, units, versions, comparisons and both reanalysis routes.
 
-**Figure 8. Most recorded primary generation time belonged to outputs excluded by strict QC.** This is a measurement of this run and these eligibility rules, not a general estimate of CellGemma's efficiency. Under the vocabulary-filtering sensitivity, the excluded share is 79.8%.
+### Reproduce the results
 
-A prediction system's practical coverage is therefore not described by its successful outputs alone. Here, complete acquisition still produced incomplete expression comparisons. Keeping termination status and eligibility alongside prediction vectors makes that loss of coverage visible.
+The [raw archive](Atorvastatin_v3_37.zip) contains the primary records and replay. The [data guide](../data/README.md), [CPU notebook](reproduce/Reproduce_Study.ipynb) and [analysis script](reproduce/analyze_publication.py) explain how to reproduce the summaries from saved outputs without new model inference. All figure sources and the report renderer are in the repository.
 
-## 7. Baselines and biological interpretation
+Model, tokenizer and decoder revision: `6212145e0131d3744171739ea5232afc6aaa7c76`.  
+Raw archive SHA-256: `a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01`.
 
-A shared baseline can raise agreement between total-change vectors. The deposited analysis contains two distinct pair groups: **eleven cross-SMILES matched-seed pairs** and **six within-canonical different-seed pairs**. Their descriptive correlations must not be pooled and presented as seventeen independent representation comparisons.
-
-| Pair group | Number of pairs | Median Pearson, total change | Median Pearson, residual |
-|---|---:|---:|---:|
-| Cross-SMILES, matched seed | 11 | 0.6650 | 0.4064 |
-| Canonical input, different seeds | 6 | 0.8038 | 0.6669 |
-
-![Total-change and residual correlations shown separately for cross-SMILES and canonical-seed pairs](figures/study/05_baseline_correlations.svg)
-
-**Figure 9. Baseline subtraction changes the interpretation of agreement.** Pair groups are shown separately. These are post-hoc descriptive summaries; pairs reuse runs and are not independent biological observations.
-
-The five predefined cholesterol-panel genes—**HMGCR, HMGCS1, LDLR, PCSK9 and SREBF2**—had zero residual in all 22 strictly eligible primary outputs. This also holds for all 23 outputs under vocabulary filtering. HMGCR's approximately +0.00489 total change came entirely from the baseline. A zero residual means the decoded output added no signal for that transcript beyond the baseline; it does not show that atorvastatin lacks biological activity.
-
-![Total predicted change and decoded residual ranges in the predefined cholesterol and stress gene panel](figures/marker_panel.svg)
-
-**Figure 10. Total change and residual contribution in the predefined gene panel.** Diamonds show median total change; green segments show the observed residual range over the 22 strictly eligible primary outputs. The five cholesterol-panel genes have zero residual in every eligible run. ATF4 and HSPA5 have nonzero residuals in 7/22 and 5/22 runs, respectively. A zero residual is a property of the decoded prediction, not a measurement of biological inactivity.
-
-No atorvastatin-treated A549 measurements were used for validation. The experiment cannot determine whether these predicted directions or magnitudes are correct, whether the target enzyme was inhibited, or whether the output represents a hepatic, metabolic or clinical effect. Expression consistency and biological accuracy are separate questions.
-
-## 8. What canonicalization establishes
-
-RDKit normalization made the four representations yield **the same tokenized prompt within each source profile**, leaving three distinct profile-specific prompts. This is a verified input property: equivalent accepted structures can be routed to the same molecular text while preserving the checked stereochemistry and chemical form.
-
-It is not a test of predictive accuracy. Nor does it guarantee successful generation: A itself failed strict eligibility twice. A production convention should preserve submitted and normalized structures, full stereochemistry, chemical form and software version, then evaluate the resulting workflow against the intended measured endpoint.
-
-## 9. Limitations and conclusion
-
-This study covers one compound, one concentration, four fixed strings, three supplied A549 profiles and one recorded generation environment. Training exposure to atorvastatin is unresolved. The constant name removes a name-field difference but does not make the molecule unknown to the model. The primary design followed a pilot, and vocabulary filtering is explicitly post hoc.
-
-Seeds and source profiles are computational controls. Gene coordinates are not independent replicates. Pairwise distances share outputs. Consequently, the study does not support a population failure rate, a statistical claim of equivalence or a general account of the model's chemical reasoning.
-
-The principal observation is **representation-dependent eligibility under transparent, specified rules**. The original strict yield was 7/0/7/8; the vocabulary-filtering sensitivity was 7/1/7/8. Two complete expression contrasts were comparable in scale to sampling variation. Seven remained unresolved. Reporting both output coverage and conditional expression comparisons preserves that distinction.
-
-A broader assessment would require more compounds and equivalent encodings, a fixed preprocessing and QC policy, and matched treated-cell measurements in the biological system of interest. Those data are needed before converting consistency findings into claims about drug screening accuracy.
-
-## Data and reproduction
-
-All primary attempts, replay records, exact prompts, token IDs, termination records, timings and stored arrays are public. The [raw archive](Atorvastatin_v3_37.zip) has SHA-256 `a5ec6f014b7e7a2b032db863af7e73ac7dc9bf2129536f367474cee06d48ec01`.
-
-See the [data guide](../data/README.md), [full methods](../methods/README.md), [independent publication analysis](reproduce/analyze_publication.py), [quantitative facts](analysis/publication_facts.json) and [report renderer](build_report.py). The lightweight reanalysis uses saved vectors without model downloads. A separate reconstruction route uses the saved text and small pinned decoder assets. Neither requires new GPU inference. The author is Michał Babula, MOSAIC. This report is an independent exploratory computational study.
-
-## References
+### Sources
 
 1. Google DeepMind. [CellGemma model card](https://gemma.ai/models/cellgemma/model-card/).
 2. Google. [Predict cellular perturbations with CellGemma](https://gemma.ai/models/cellgemma/inference/).
-3. Google. [Official inference notebook, pinned revision 13cc94d](https://github.com/google-gemma/docs/blob/13cc94d8f2be8935226d4e050dcba35b06b41374/docs/notebooks/cellgemma-inference.ipynb). The parser, baseline and reconstruction code are the methodological reference.
+3. Google. [Official inference notebook, pinned revision 13cc94d](https://github.com/google-gemma/docs/blob/13cc94d8f2be8935226d4e050dcba35b06b41374/docs/notebooks/cellgemma-inference.ipynb). Reference for parsing, baseline and reconstruction.
 4. PubChem. [Atorvastatin, CID 60823](https://pubchem.ncbi.nlm.nih.gov/compound/60823).
 5. RDKit. [Molecular file and SMILES functions](https://www.rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html).
-6. Google. [CellGemma model, controls and Tahoe decoder at the study revision](https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76).
+6. Google. [CellGemma model, controls and Tahoe decoder at the recorded revision](https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76).

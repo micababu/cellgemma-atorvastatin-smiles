@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild quantitative study figures from checked raw-record analysis.
+"""Rebuild quantitative experiment figures from checked raw-record analysis.
 
 Run: python atorvastatin/build_figures.py
 No inference or social-media assets are generated.
@@ -34,7 +34,7 @@ WHITE = "#ffffff"
 ORDER = ["reference_aromatic", "kekule", "random_1", "random_2"]
 LABELS = {"reference_aromatic": "Canonical", "kekule": "Kekulé", "random_1": "Traversal 1", "random_2": "Traversal 2"}
 SEEDS = [101, 202, 303]
-AUTHOR = "Michał Babula / MOSAIC"
+AUTHOR = "Michał Babula"
 CONTEXT = "Atorvastatin 1 µM · A549 · native BF16"
 
 
@@ -132,7 +132,7 @@ def setup_matplotlib():
                          "font.size": 12, "text.color": INK, "axes.labelcolor": INK,
                          "axes.edgecolor": GREY, "xtick.color": MUTED, "ytick.color": MUTED,
                          "svg.fonttype": "none", "pdf.fonttype": 42,
-                         "svg.hashsalt": "mosaic-cellgemma-atorvastatin-publication-v1"})
+                         "svg.hashsalt": "cellgemma-atorvastatin-publication-v1"})
 
 
 def figure_base(number, title, subtitle, height=6.9):
@@ -154,7 +154,7 @@ def save_fig(fig, out, stem):
 
 
 def plot_yield(data, out):
-    fig = figure_base(3, "Equivalent structures, unequal QC yield", "Eligible primary calls out of nine per representation. The second column changes one filtering rule.")
+    fig = figure_base(2, "Equivalent structures, unequal QC yield", "Eligible primary calls out of nine per representation. The second column changes one filtering rule.")
     fig.text(.365, .733, "Strict QC", fontsize=14, weight="bold")
     fig.text(.672, .733, "Vocabulary filtering", fontsize=14, weight="bold")
     fig.text(.672, .701, "Post hoc sensitivity analysis", fontsize=10.5, color=AMBER)
@@ -172,7 +172,7 @@ def plot_yield(data, out):
 
 
 def plot_matrix(data, out):
-    fig = figure_base(4, "All 36 primary calls remain visible", "Green = eligible. Amber = failed strict QC. Letters identify overlapping reasons; the exact replay is excluded.", height=7.1)
+    fig = figure_base(7, "All 36 primary calls remain visible", "Green = eligible. Amber = failed strict QC. Letters identify overlapping reasons; the exact replay is excluded.", height=7.1)
     ax = fig.add_axes([.22, .305, .72, .35])
     lookup = {(r["profile"], r["seed"], r["condition"]): r for r in data["calls"]}
     for row, condition in enumerate(ORDER):
@@ -199,7 +199,7 @@ def plot_matrix(data, out):
 
 
 def plot_ratios(data, out):
-    fig = figure_base(5, "Two expression comparisons could be estimated", "Complete three-seed data were required for each source-profile × alternative-SMILES contrast.")
+    fig = figure_base(8, "Two expression comparisons could be estimated", "Complete three-seed data were required for each source-profile × alternative-SMILES contrast.")
     ax = fig.add_axes([.23, .322, .69, .326])
     alternatives = ORDER[1:]
     for p in range(3):
@@ -217,13 +217,13 @@ def plot_ratios(data, out):
     ax.tick_params(length=0, pad=12)
     for spine in ax.spines.values(): spine.set_visible(False)
     fig.text(.055, .232, "2 / 9", fontsize=29, weight="bold", color=GREEN)
-    fig.text(.245, .246, "Representation-to-sampling ratio = cross-SMILES median residual RMSE\n÷ within-reference median residual RMSE across different seeds.", fontsize=11.4, color=MUTED, va="center", linespacing=1.35)
+    fig.text(.245, .246, "Representation-to-sampling ratio = cross-SMILES median residual RMSD\n÷ within-reference median residual RMSD across different seeds.", fontsize=11.4, color=MUTED, va="center", linespacing=1.35)
     fig.text(.055, .146, "Both estimable ratios were below the prespecified 2× exploratory flag. Seven missing contrasts prevent a general invariance claim.", fontsize=10.5, color=MUTED)
     save_fig(fig, out, "03_estimable_ratios")
 
 
 def plot_runtime(data, out):
-    fig = figure_base(8, "Most generation time produced failed-QC output", "Time across the 36 primary calls. Model loading, downloads and the exact replay are excluded.")
+    fig = figure_base(11, "Recorded generation time by input", "Time across the 36 primary calls. Model loading, downloads and the exact replay are excluded.")
     ax = fig.add_axes([.22, .250, .69, .395])
     passing, failed = [], []
     for c in ORDER:
@@ -248,7 +248,7 @@ def plot_runtime(data, out):
 
 
 def plot_correlations(data, out):
-    fig = figure_base(9, "Agreement depends on the shared baseline", "Each line connects the same pair of predictions before and after mean-shift baseline subtraction.", height=7.4)
+    fig = figure_base(12, "Agreement depends on the shared baseline", "Each line connects the same pair of predictions before and after mean-shift baseline subtraction.", height=7.4)
     specs = [("within", .10, "Within-input comparisons", "Canonical SMILES · different seeds"),
              ("cross", .56, "Cross-SMILES comparisons", "Equivalent SMILES · matched seeds")]
     for kind, x, title, subtitle in specs:
@@ -282,7 +282,7 @@ def main():
     setup_matplotlib()
     for fn in (plot_yield, plot_matrix, plot_ratios, plot_runtime, plot_correlations):
         fn(data, out)
-    print("Built five study figures from checked evidence.")
+    print("Built five experiment figures from checked evidence.")
 
 if __name__ == "__main__":
     main()

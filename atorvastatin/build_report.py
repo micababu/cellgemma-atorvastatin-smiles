@@ -100,6 +100,55 @@ footer>div{max-width:1060px;margin:auto;display:flex;justify-content:space-betwe
 }
 """
 
+# Each section is one reading unit. Print layout puts the main lessons before
+# the supporting figures while the HTML remains a continuous accessible page.
+CSS += r"""
+.report-section{margin-bottom:35px}
+.report-section:first-child h3{color:var(--green)}
+.report-section:first-child blockquote{margin-top:24px}
+.supporting h2{font-size:25px}
+.report-section figure[data-asset="baseline_components"]{border:0;padding:0}
+.report-section figure[data-asset="compute_efficiency"]{border:0;padding:0}
+.report-section figure[data-asset="marker_panel"] img{max-height:430px}
+@page{size:A4;margin:15mm 17mm 17mm}
+@media print{
+  body{font-size:10.1pt;line-height:1.43}
+  .topline-inner{font-size:7.5pt;letter-spacing:.08em}
+  .brand{font-size:10.5pt;letter-spacing:.13em}
+  .header{padding:18px 0 21px}
+  h1{font-size:30pt;line-height:1.07;max-width:560px;margin:0 0 10px}
+  .eyebrow{font-size:7.5pt;letter-spacing:.1em;margin-bottom:12px}
+  .subtitle{font-size:14pt;color:var(--green);margin-bottom:10px}
+  .byline{font-size:9pt}
+  .report-section{break-before:page;margin:0}
+  .report-section:first-child{break-before:auto}
+  .report-section h2{font-size:19pt;line-height:1.15;letter-spacing:-.02em;border:0;padding:0;margin:0 0 14px}
+  .report-section:first-child h2{font-size:16pt;margin:0 0 12px}
+  .report-section h3{font-size:12pt;margin:17px 0 7px;line-height:1.25}
+  .report-section:first-child h3{border-left:3px solid var(--green);padding-left:9px;font-size:11.5pt;margin-top:17px}
+  p{margin:0 0 10px;orphans:3;widows:3}
+  figure{margin:13px 0 15px;padding:5px;border:1px solid var(--line);break-inside:avoid}
+  figcaption{font-size:8.1pt;line-height:1.35;padding:6px 3px 0}
+  blockquote{font-size:9.5pt;line-height:1.45;padding:11px 14px;margin:15px 0}
+  blockquote p{margin:0}
+  .report-section figure[data-asset="marker_panel"] img{height:82mm;width:100%;object-fit:contain}
+  .supporting{font-size:9.5pt;line-height:1.4}
+  .supporting h2{font-size:17pt;margin-bottom:12px}
+  .supporting figure{margin:10px 0 12px}
+  .supporting figure img{max-height:93mm;object-fit:contain}
+  .supporting figure[data-asset="residual_matrix"] img{max-height:none}
+  .supporting figure[data-asset="distances"] img{max-height:67mm}
+  .supporting figcaption{font-size:7.9pt;line-height:1.33}
+  .methods{font-size:9pt;line-height:1.4}
+  .methods h2{font-size:18pt}
+  .methods h3{font-size:11pt;margin-top:14px}
+  .methods table{font-size:8pt}
+  .methods .references{font-size:7.9pt;line-height:1.35}
+  .methods .references li{margin:5px 0}
+  footer{display:none}
+}
+"""
+
 
 def slug(text: str) -> str:
     return re.sub(r"[^\w-]+", "-", text.lower(), flags=re.UNICODE).strip("-")
@@ -144,6 +193,7 @@ def render_document(source: Path, destination: Path) -> None:
         parent = image.getparent()
         if parent.tag == "p" and len(parent) == 1:
             parent.tag = "figure"
+            parent.set("data-asset", file.stem)
             caption = parent.getnext()
             if caption is not None and caption.tag == "p" and caption.text_content().startswith(("Figure ",)):
                 caption.tag = "figcaption"
@@ -162,31 +212,46 @@ def render_document(source: Path, destination: Path) -> None:
             relative = target.relative_to(ROOT).as_posix()
         except ValueError:
             continue
-        planned_outputs = {HERE / "CellGemma_Study.pdf"}
+        planned_outputs = {HERE / "CellGemma_Experiment.pdf"}
         if not target.exists() and target not in planned_outputs:
             raise FileNotFoundError(f"Broken document link in {source.name}: {href}")
         suffix = "#" + href.split("#", 1)[1] if "#" in href else ""
         anchor.set("href", f"{REPO}/blob/main/{relative}{suffix}")
-    for heading in tree.xpath(".//h2"):
-        if any(term in heading.text_content().lower() for term in ("reference",)):
+    for heading in tree.xpath(".//h2 | .//h3"):
+        if heading.text_content().lower() in ("sources", "references"):
             for sibling in heading.itersiblings():
                 sibling.set("class", (sibling.get("class", "") + " references").strip())
-    label = "Independent computational study"
-    byline = "Michał Babula · MOSAIC · 8 December 2026"
+    # Keep the Markdown plain and readable on GitHub; apply page grouping here.
+    children = list(tree)
+    section = None
+    for child in children:
+        if child.tag == "h2":
+            classes = "report-section"
+            if child.text_content().startswith("Supporting results:"):
+                classes += " supporting"
+            if child.text_content() == "Methods, data and sources":
+                classes += " methods"
+            section = etree.Element("section", {"class": classes,
+                                                 "aria-labelledby": child.get("id")})
+            tree.insert(tree.index(child), section)
+        if section is not None:
+            section.append(child)
+    label = "An exploratory computational experiment"
+    byline = "Michał Babula · 8 December 2026"
     toc_title = "In this report"
     foot = "One molecule · four equivalent SMILES · open data and methods"
     toc = "".join(f'<a href="#{html.escape(i)}">{html.escape(n)}</a>' for i, n in headings)
-    actions = (f'<a href="{REPO}/raw/refs/heads/main/atorvastatin/CellGemma_Study.pdf">Download PDF</a>'
-               f'<a href="{REPO}">Study repository</a>')
+    actions = (f'<a href="{REPO}/raw/refs/heads/main/atorvastatin/CellGemma_Experiment.pdf">Download PDF</a>'
+               f'<a href="{REPO}">Experiment repository</a>')
     body = etree.tostring(tree, encoding="unicode", method="html")
     output = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Michał Babula">
-<meta name="description" content="A reproducible study of equivalent atorvastatin SMILES and CellGemma output reliability in A549 profiles.">
+<meta name="description" content="Three practical lessons from an exploratory CellGemma experiment: molecular inputs, computation per usable output and baseline-aware interpretation.">
 <title>{html.escape(title)} — Michał Babula</title><style>{CSS}</style></head>
 <body class="report">
-<div class="topline"><div class="topline-inner"><span class="brand">MOSAIC</span><span>CellGemma · Atorvastatin · A549</span></div></div>
+<div class="topline"><div class="topline-inner"><span class="brand">EXPERIMENT</span><span>CellGemma · Atorvastatin · A549</span></div></div>
 <header class="header"><p class="eyebrow">{label}</p><h1>{html.escape(title)}</h1>
 {('<p class="subtitle">' + html.escape(subtitle) + '</p>') if subtitle else ''}
 <p class="byline">{byline}</p><div class="actions">{actions}</div></header>
@@ -202,7 +267,7 @@ def render_pdfs(reports: list[tuple[Path, Path]], backend: str = "auto") -> None
         from weasyprint import CSS as PrintCSS, HTML
         logging.getLogger("weasyprint").setLevel(logging.ERROR)
         footer = PrintCSS(string='''@page{
-            @bottom-left{content:"MOSAIC · CellGemma SMILES study";font:8px Arial;color:#52665e}
+            @bottom-left{content:"CellGemma SMILES experiment";font:8px Arial;color:#52665e}
             @bottom-right{content:counter(page) " / " counter(pages);font:8px Arial;color:#52665e}
         }''')
         for source, target in reports:
@@ -224,7 +289,7 @@ def render_pdfs(reports: list[tuple[Path, Path]], backend: str = "auto") -> None
                 path=str(target), format="A4", print_background=True,
                 prefer_css_page_size=True, display_header_footer=True,
                 header_template="<span></span>",
-                footer_template='<div style="font:8px Arial;width:100%;margin:0 17mm;color:#52665e;display:flex;justify-content:space-between"><span>MOSAIC · CellGemma SMILES study</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+                footer_template='<div style="font:8px Arial;width:100%;margin:0 17mm;color:#52665e;display:flex;justify-content:space-between"><span>CellGemma SMILES experiment</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
             )
             print(f"PDF {target.relative_to(ROOT)} ({target.stat().st_size:,} bytes)")
         browser.close()
@@ -232,12 +297,12 @@ def render_pdfs(reports: list[tuple[Path, Path]], backend: str = "auto") -> None
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pdf", action="store_true", help="Also generate the full English study PDF.")
+    parser.add_argument("--pdf", action="store_true", help="Also generate the full English experiment PDF.")
     parser.add_argument("--pdf-backend", choices=("auto", "weasyprint", "chromium"), default="auto")
     args = parser.parse_args()
     render_document(STUDY / "RESULTS.md", STUDY / "RESULTS.html")
     if args.pdf:
-        render_pdfs([(STUDY / "RESULTS.html", STUDY / "CellGemma_Study.pdf")], args.pdf_backend)
+        render_pdfs([(STUDY / "RESULTS.html", STUDY / "CellGemma_Experiment.pdf")], args.pdf_backend)
 
 
 if __name__ == "__main__":

@@ -41,7 +41,7 @@ z
      <g id="line2d_1">
       <path d="M 166.32 372.6 
 L 166.32 176.364 
-" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+" clip-path="url(#pddec7bb42c)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
@@ -52,7 +52,7 @@ L 166.32 176.364
      <g id="line2d_3">
       <path d="M 274.245517 372.6 
 L 274.245517 176.364 
-" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+" clip-path="url(#pddec7bb42c)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
@@ -63,7 +63,7 @@ L 274.245517 176.364
      <g id="line2d_5">
       <path d="M 382.171034 372.6 
 L 382.171034 176.364 
-" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+" clip-path="url(#pddec7bb42c)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
@@ -74,7 +74,7 @@ L 382.171034 176.364
      <g id="line2d_7">
       <path d="M 490.096552 372.6 
 L 490.096552 176.364 
-" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+" clip-path="url(#pddec7bb42c)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
@@ -85,7 +85,7 @@ L 490.096552 176.364
      <g id="line2d_9">
       <path d="M 598.022069 372.6 
 L 598.022069 176.364 
-" clip-path="url(#pecd8842fec)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
+" clip-path="url(#pddec7bb42c)" style="fill: none; stroke: #c8d6cf; stroke-opacity: 0.5; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
@@ -128,7 +128,7 @@ L 222.038492 193.909807
 L 222.038492 218.843322 
 L 166.32 218.843322 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #006756"/>
    </g>
    <g id="patch_4">
     <path d="M 166.32 240.082984 
@@ -136,7 +136,7 @@ L 166.32 240.082984
 L 166.32 265.016499 
 L 166.32 265.016499 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #006756"/>
    </g>
    <g id="patch_5">
     <path d="M 166.32 286.25616 
@@ -144,7 +144,7 @@ L 208.732449 286.25616
 L 208.732449 311.189675 
 L 166.32 311.189675 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #006756"/>
    </g>
    <g id="patch_6">
     <path d="M 166.32 332.429336 
@@ -152,7 +152,7 @@ L 211.310891 332.429336
 L 211.310891 357.362852 
 L 166.32 357.362852 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #006756"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #006756"/>
    </g>
    <g id="patch_7">
     <path d="M 222.038492 193.909807 
@@ -160,7 +160,7 @@ L 310.542251 193.909807
 L 310.542251 218.843322 
 L 222.038492 218.843322 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #b67a23"/>
    </g>
    <g id="patch_8">
     <path d="M 166.32 240.082984 
@@ -168,7 +168,7 @@ L 578.098245 240.082984
 L 578.098245 265.016499 
 L 166.32 265.016499 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #b67a23"/>
    </g>
    <g id="patch_9">
     <path d="M 208.732449 286.25616 
@@ -176,7 +176,7 @@ L 219.257483 286.25616
 L 219.257483 311.189675 
 L 208.732449 311.189675 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #b67a23"/>
    </g>
    <g id="patch_10">
     <path d="M 211.310891 332.429336 
@@ -184,7 +184,7 @@ L 279.646949 332.429336
 L 279.646949 357.362852 
 L 211.310891 357.362852 
 z
-" clip-path="url(#pecd8842fec)" style="fill: #b67a23"/>
+" clip-path="url(#pddec7bb42c)" style="fill: #b67a23"/>
    </g>
    <g id="text_11">
     <text style="font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="317.017782" y="209.18758" transform="rotate(-0 317.017782 209.18758)">40.1</text>
@@ -205,16 +205,16 @@ L 714.42 444.636
 " style="fill: none; stroke: #c8d6cf; stroke-width: 0.8; stroke-linecap: square"/>
   </g>
   <g id="text_15">
-   <text style="font-weight: 700; font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="31.369287" transform="rotate(-0 41.58 31.369287)">CELLGEMMA / ATORVASTATIN     FIGURE 08</text>
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="31.369287" transform="rotate(-0 41.58 31.369287)">CELLGEMMA / ATORVASTATIN     FIGURE 11</text>
   </g>
   <g id="text_16">
-   <text style="font-weight: 700; font-size: 25px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="72.674638" transform="rotate(-0 41.58 72.674638)">Most generation time produced failed-QC output</text>
+   <text style="font-weight: 700; font-size: 25px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="72.377763" transform="rotate(-0 41.58 72.377763)">Recorded generation time by input</text>
   </g>
   <g id="text_17">
    <text style="font-size: 12.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4e625a" x="41.58" y="97.967575" transform="rotate(-0 41.58 97.967575)">Time across the 36 primary calls. Model loading, downloads and the exact replay are excluded.</text>
   </g>
   <g id="text_18">
-   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="471.534669" transform="rotate(-0 41.58 471.534669)">Michał Babula / MOSAIC</text>
+   <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="41.58" y="471.534669" transform="rotate(-0 41.58 471.534669)">Michał Babula</text>
   </g>
   <g id="text_19">
    <text style="font-size: 10px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4e625a" x="714.42" y="471.524513" transform="rotate(-0 714.42 471.524513)">Atorvastatin 1 µM · A549 · native BF16</text>
@@ -233,7 +233,7 @@ L 714.42 444.636
   </g>
  </g>
  <defs>
-  <clipPath id="pecd8842fec">
+  <clipPath id="pddec7bb42c">
    <rect x="166.32" y="176.364" width="521.64" height="196.236"/>
   </clipPath>
  </defs>

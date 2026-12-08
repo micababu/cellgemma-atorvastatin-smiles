@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="374.4pt" viewBox="0 0 756 374.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Michał Babula</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.4 
+L 756 374.4 
+L 756 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 41.58 76.752 
+L 55.188 76.752 
+L 55.188 66.6432 
+L 41.58 66.6432 
+z
+" style="fill: #006756"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 230.58 76.752 
+L 244.188 76.752 
+L 244.188 66.6432 
+L 230.58 66.6432 
+z
+" style="fill: #9a651d"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 41.58 151.2576 
+L 452.76 151.2576 
+L 452.76 118.6848 
+L 41.58 118.6848 
+z
+" style="fill: #006756; stroke: #ffffff; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 452.76 151.2576 
+L 714.42 151.2576 
+L 714.42 118.6848 
+L 452.76 118.6848 
+z
+" style="fill: #9a651d; stroke: #ffffff; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 41.58 241.488 
+L 174.907938 241.488 
+L 174.907938 208.9152 
+L 41.58 208.9152 
+z
+" style="fill: #006756; stroke: #ffffff; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 174.907938 241.488 
+L 714.42 241.488 
+L 714.42 208.9152 
+L 174.907938 208.9152 
+z
+" style="fill: #9a651d; stroke: #ffffff; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 41.58 328.7232 
+L 714.42 328.7232 
+L 714.42 277.4304 
+L 41.58 277.4304 
+z
+" style="fill: #eef3ef; stroke: #c8d6cf; stroke-width: 0.7; stroke-linejoin: miter"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="33.30125" transform="rotate(-0 41.58 33.30125)">Passing outputs and the time they use</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 12.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="41.58" y="55.877187" transform="rotate(-0 41.58 55.877187)">The same strict quality checks, two different denominators.</text>
+  </g>
+  <g id="text_3">
+   <text style="font-size: 11.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="61.992" y="74.636389" transform="rotate(-0 61.992 74.636389)">Passed strict QC</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 11.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="250.992" y="74.70467" transform="rotate(-0 250.992 74.70467)">Excluded by strict QC</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 13.2px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="107.0748" transform="rotate(-0 41.58 107.0748)">Primary attempts  |  36 total</text>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="247.17" y="139.315497" transform="rotate(-0 247.17 139.315497)">61.1%</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 11.8px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52665e" x="247.17" y="169.220538" transform="rotate(-0 247.17 169.220538)">22 outputs</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="583.59" y="139.315497" transform="rotate(-0 583.59 139.315497)">38.9%</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 11.8px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52665e" x="583.59" y="169.220538" transform="rotate(-0 583.59 169.220538)">14 outputs</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 13.2px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="41.58" y="197.312419" transform="rotate(-0 41.58 197.312419)">Recorded generation time  |  200.8 minutes total</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="108.243969" y="229.545897" transform="rotate(-0 108.243969 229.545897)">19.8%</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 11.8px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52665e" x="108.243969" y="259.450938" transform="rotate(-0 108.243969 259.450938)">39.8 min</text>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="444.663969" y="229.545897" transform="rotate(-0 444.663969 229.545897)">80.2%</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 11.8px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52665e" x="444.663969" y="259.450938" transform="rotate(-0 444.663969 259.450938)">161.0 min</text>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 30px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #006756" x="60.48" y="310.556006" transform="rotate(-0 60.48 310.556006)">9.13</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 14.5px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #172925" x="192.78" y="297.23503" transform="rotate(-0 192.78 297.23503)">generation minutes per usable output</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 12px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="192.78" y="315.690563" transform="rotate(-0 192.78 315.690563)">200.77 min across all 36 attempts ÷ 22 passing outputs</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10.4px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="41.58" y="355.778638" transform="rotate(-0 41.58 355.778638)">Usable = passed this experiment's strict QC; biological accuracy was not assessed.</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 10.1px; font-family: 'Nimbus Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52665e" x="41.58" y="368.804192" transform="rotate(-0 41.58 368.804192)">Generation time excludes the technical replay, setup, downloads, reconstruction and analysis.</text>
+  </g>
+ </g>
+</svg>
